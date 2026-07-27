@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#DCE8F2">
+<title>Recomp Tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#DCE8F2; --card:#F4F9FC; --card2:#E9F1F8; --line:#C3D5E4;
+  --paper:#13293D; --dim:#5B7387; --track:#C9D9E7;
+  --haldi:#C8830F; --mint:#1E8F63; --mirchi:#C7553A; --patta:#5F8C1F;
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --data:"Space Grotesk",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.5;padding-bottom:84px;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--haldi);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header{padding:26px 0 14px;display:flex;justify-content:space-between;align-items:flex-end}
+h1{font-family:var(--disp);font-weight:800;font-size:26px;line-height:1.05}
+h1 span{color:var(--dim);font-weight:600}
+.hdate{font-family:var(--data);font-size:12.5px;color:var(--dim);text-align:right}
+
+.summary{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 1px 3px rgba(16,42,66,.07)}
+.sumtop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.sumtop .kc{font-family:var(--data);font-weight:700;font-size:22px}
+.sumtop .kc small{font-size:12px;color:var(--dim);font-weight:500}
+.sumtop .pr{font-family:var(--data);font-size:14px;color:var(--mint);font-weight:700}
+.bar{height:10px;border-radius:5px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px;width:0%;background:var(--haldi);transition:width .4s ease}
+
+.meal{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px;width:100%;text-align:left;box-shadow:0 1px 3px rgba(16,42,66,.07);transition:border-color .2s}
+.meal .tick{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;color:transparent;margin-top:1px}
+.meal.on{border-color:var(--mint)}
+.meal.on .tick{background:var(--mint);border-color:var(--mint);color:#fff}
+.meal b{font-weight:600;font-size:15px}
+.meal .kc{font-family:var(--data);font-size:12px;color:var(--dim);white-space:nowrap;margin-left:auto}
+.meal .row1{display:flex;align-items:baseline;gap:8px}
+.meal .food{font-size:12.5px;color:var(--dim);margin-top:2px}
+.meal .mac{font-family:var(--data);font-size:11px;color:var(--dim);margin-top:5px}
+.meal .mac b{color:var(--mint);font-size:11px}
+
+.extras{display:flex;gap:10px;margin-top:12px}
+.workoutbtn{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-size:14px;font-weight:600;box-shadow:0 1px 3px rgba(16,42,66,.07)}
+.workoutbtn.on{border-color:var(--mint);color:var(--mint)}
+.waistbox{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;box-shadow:0 1px 3px rgba(16,42,66,.07);display:flex;flex-direction:column;justify-content:center}
+.waistbox label{font-size:11px;color:var(--dim)}
+.waistbox input{border:none;background:transparent;font-family:var(--data);font-size:16px;color:var(--paper);width:100%;padding:2px 0}
+.waistbox input:focus{outline:none}
+
+.shead{display:flex;align-items:center;gap:12px;margin:26px 0 12px}
+.shead h2{font-family:var(--disp);font-weight:600;font-size:19px}
+.shead .rule{flex:1;height:1px;background:var(--line)}
+.shead .sub{font-size:12px;color:var(--dim)}
+
+.hday{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 3px rgba(16,42,66,.07)}
+.hday .top{display:flex;justify-content:space-between;align-items:baseline}
+.hday .d{font-weight:600;font-size:14px}
+.hday .d small{color:var(--dim);font-weight:400;font-size:12px}
+.hday .kc{font-family:var(--data);font-size:13px}
+.hday .kc b{color:var(--haldi)}
+.hday .sub{display:flex;gap:10px;font-size:12px;color:var(--dim);margin-top:5px;flex-wrap:wrap}
+.hday .sub .ok{color:var(--mint);font-weight:600}
+.hday .minibar{height:6px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:8px}
+.hday .minibar i{display:block;height:100%;background:var(--haldi);border-radius:3px}
+.hday.today-card{border-color:var(--haldi)}
+.empty{padding:28px 10px;text-align:center;color:var(--dim);font-size:14px}
+
+.toolrow{display:flex;gap:8px;margin-top:14px}
+.toolrow button{flex:1;font-size:12.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:8px 10px;background:var(--card)}
+.toolrow button:active{background:var(--card2)}
+
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(223,233,242,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--dim);padding:6px;border-radius:12px;font-weight:600}
+nav button.active{color:var(--paper)}
+nav button svg{width:22px;height:22px}
+.page{display:none}
+.page.active{display:block}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:var(--paper);color:#F2F8FD;font-size:13px;border-radius:999px;padding:8px 18px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Recomp<br><span>tracker</span></h1>
+  <div class="hdate" id="hdate"></div>
+</header>
+
+<!-- TODAY -->
+<div class="page active" id="pageToday">
+  <div class="summary">
+    <div class="sumtop">
+      <div class="kc"><span id="sumK">0</span> <small>/ 2,360 kcal</small></div>
+      <div class="pr"><span id="sumP">0</span> g protein</div>
+    </div>
+    <div class="bar"><i id="sumBar"></i></div>
+  </div>
+
+  <div id="meals"></div>
+
+  <div class="extras">
+    <button class="workoutbtn" id="woBtn">🏋️ Workout done</button>
+    <div class="waistbox">
+      <label for="waist">Waist cm (weekly)</label>
+      <input type="number" id="waist" inputmode="decimal" step="0.5" min="60" max="120" placeholder="—">
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div class="page" id="pageHistory">
+  <div class="shead"><h2>Last 7 days</h2><div class="rule"></div><div class="sub">saved on this phone</div></div>
+  <div id="history"></div>
+  <div class="toolrow">
+    <button id="exportBtn">Backup data (download)</button>
+    <button id="importBtn">Restore backup</button>
+    <input type="file" id="importFile" accept=".json" hidden>
+  </div>
+</div>
+
+</div>
+
+<nav>
+  <button id="navToday" class="active" aria-label="Today">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+    Today
+  </button>
+  <button id="navHistory" aria-label="History">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5m5 14V9m5 10v-7m5 7V7"/></svg>
+    History
+  </button>
+</nav>
+
+<div class="toast" id="toast">Saved</div>
+
+<script>
+const TARGETS={kcal:2360,p:160};
+const MEALS=[
+ {name:"Breakfast",food:"6 eggs · oats + seed blend · toned milk · banana · apple · 5 almonds · 3 walnuts",kcal:1070,p:54,c:85,f:54,fib:16},
+ {name:"Lunch",food:"120 g chicken breast · 1 katori dal · salad",kcal:380,p:44,c:25,f:6,fib:7},
+ {name:"Evening",food:"2 bananas · Epigamia Turbo shake",kcal:360,p:26,c:62,f:2,fib:6},
+ {name:"Dinner",food:"Chicken / tofu / soybean · dal-rice or 3 chapatis",kcal:550,p:40,c:50,f:13,fib:7}
+];
+const KEY="recomp_logs_v1";
+
+// ---------- storage ----------
+function loadAll(){ try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return{};} }
+function saveAll(d){ localStorage.setItem(KEY,JSON.stringify(d)); }
+function dateKey(d){ return d.toISOString().slice(0,10); }
+function todayKey(){ const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+
+let logs=loadAll();
+const tk=todayKey();
+if(!logs[tk]) logs[tk]={meals:[false,false,false,false],workout:false,waist:null};
+// all logged days are kept forever; the History screen displays only the last 7
+saveAll(logs);
+
+const $=id=>document.getElementById(id);
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),1200); }
+function persist(){ saveAll(logs); toast("Saved"); renderSummary(); renderHistory(); }
+
+// ---------- today ----------
+function dayTotals(e){ let k=0,p=0; e.meals.forEach((on,i)=>{if(on){k+=MEALS[i].kcal;p+=MEALS[i].p;}}); return {k,p}; }
+function renderSummary(){
+  const t=dayTotals(logs[tk]);
+  $("sumK").textContent=t.k.toLocaleString();
+  $("sumP").textContent=t.p;
+  $("sumBar").style.width=Math.min(100,t.k/TARGETS.kcal*100)+"%";
+}
+const mealsEl=$("meals");
+MEALS.forEach((m,i)=>{
+  const b=document.createElement("button");
+  b.className="meal"; b.setAttribute("aria-pressed","false");
+  b.innerHTML=`<span class="tick" aria-hidden="true">✓</span>
+    <span style="flex:1">
+      <span class="row1"><b>${m.name}</b><span class="kc">${m.kcal} kcal</span></span>
+      <span class="food">${m.food}</span>
+      <span class="mac"><b>P ${m.p}</b> · C ${m.c} · F ${m.f} · Fib ${m.fib}</span>
+    </span>`;
+  b.addEventListener("click",()=>{
+    logs[tk].meals[i]=!logs[tk].meals[i];
+    b.classList.toggle("on",logs[tk].meals[i]);
+    b.setAttribute("aria-pressed",logs[tk].meals[i]);
+    persist();
+  });
+  mealsEl.appendChild(b);
+});
+function syncTodayUI(){
+  document.querySelectorAll(".meal").forEach((b,i)=>{
+    b.classList.toggle("on",logs[tk].meals[i]);
+    b.setAttribute("aria-pressed",logs[tk].meals[i]);
+  });
+  $("woBtn").classList.toggle("on",logs[tk].workout);
+  $("woBtn").textContent=logs[tk].workout?"🏋️ Workout done ✓":"🏋️ Workout done";
+  $("waist").value=logs[tk].waist??"";
+  renderSummary();
+}
+$("woBtn").addEventListener("click",()=>{ logs[tk].workout=!logs[tk].workout; syncTodayUI(); persist(); });
+$("waist").addEventListener("change",()=>{
+  const v=parseFloat($("waist").value);
+  logs[tk].waist=(v>=60&&v<=120)?v:null;
+  persist();
+});
+
+// ---------- history ----------
+function renderHistory(){
+  const el=$("history"); el.innerHTML="";
+  const days=[];
+  for(let i=0;i<7;i++){ const d=new Date(tk); d.setDate(d.getDate()-i); days.push(dateKey(d)); }
+  let any=false;
+  days.forEach(k=>{
+    const e=logs[k]; if(!e && k!==tk) return;
+    any=true;
+    const entry=e||{meals:[false,false,false,false],workout:false,waist:null};
+    const t=dayTotals(entry);
+    const done=entry.meals.filter(Boolean).length;
+    const d=new Date(k);
+    const label=k===tk?"Today":d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+    const card=document.createElement("div");
+    card.className="hday"+(k===tk?" today-card":"");
+    card.innerHTML=`<div class="top"><div class="d">${label} ${k===tk?"":`<small>· ${d.toLocaleDateString("en-IN",{weekday:"long"})===""?"":""}</small>`}</div><div class="kc"><b>${t.k.toLocaleString()}</b> kcal</div></div>
+      <div class="sub">
+        <span>${done}/4 meals</span>
+        <span class="${t.p>=140?"ok":""}">${t.p} g protein</span>
+        <span class="${entry.workout?"ok":""}">${entry.workout?"workout ✓":"no workout"}</span>
+        ${entry.waist?`<span>waist ${entry.waist} cm</span>`:""}
+      </div>
+      <div class="minibar"><i style="width:${Math.min(100,t.k/TARGETS.kcal*100)}%"></i></div>`;
+    el.appendChild(card);
+  });
+  if(!any) el.innerHTML='<div class="empty">No days logged yet. Today is day one.</div>';
+}
+
+// ---------- backup / restore ----------
+$("exportBtn").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(logs,null,1)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="recomp-backup-"+tk+".json";
+  a.click(); URL.revokeObjectURL(a.href);
+  toast("Backup downloaded");
+});
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{ try{
+      const data=JSON.parse(r.result);
+      logs={...data,...logs}; // keep current days over backup on clash
+      if(!logs[tk]) logs[tk]={meals:[false,false,false,false],workout:false,waist:null};
+      persist(); syncTodayUI(); toast("Backup restored");
+    }catch(err){ toast("Invalid backup file"); } };
+  r.readAsText(f);
+});
+
+// ---------- nav ----------
+function show(page){
+  $("pageToday").classList.toggle("active",page==="t");
+  $("pageHistory").classList.toggle("active",page==="h");
+  $("navToday").classList.toggle("active",page==="t");
+  $("navHistory").classList.toggle("active",page==="h");
+  if(page==="h") renderHistory();
+}
+$("navToday").addEventListener("click",()=>show("t"));
+$("navHistory").addEventListener("click",()=>show("h"));
+
+// ---------- init ----------
+$("hdate").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
+syncTodayUI(); renderHistory();
+
+// ---------- PWA ----------
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
