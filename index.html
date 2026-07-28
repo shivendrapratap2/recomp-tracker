@@ -25,7 +25,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 :focus-visible{outline:2px solid var(--haldi);outline-offset:2px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* header */
 header{padding:26px 0 6px}
 .eyebrow{font-family:var(--data);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--haldi)}
 h1{font-family:var(--disp);font-weight:800;font-size:32px;line-height:1.02;margin:6px 0 2px}
@@ -35,7 +34,6 @@ h1 span{font-weight:400;color:var(--dim)}
 .mission{margin-top:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--haldi);border-radius:12px;padding:10px 14px;font-size:13.5px;color:var(--dim);box-shadow:0 1px 3px rgba(16,42,66,.07)}
 .mission b{color:var(--paper)}
 
-/* section head */
 .shead{display:flex;align-items:center;gap:10px;margin:24px 0 12px}
 .shead h2{font-family:var(--disp);font-weight:600;font-size:19px}
 .shead .rule{flex:1;height:1px;background:var(--line)}
@@ -47,7 +45,7 @@ h1 span{font-weight:400;color:var(--dim)}
 .thali{position:relative;width:190px;height:190px;margin:0 auto}
 .thali svg{width:100%;height:100%;transform:rotate(-90deg)}
 .thali .ring-bg{stroke:var(--track)}
-.thali .seg{transition:stroke-dashoffset .5s ease,opacity .3s}
+.thali .seg{transition:stroke-dashoffset .4s ease,stroke-dasharray .4s ease,opacity .3s}
 .thali-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .thali-center .kcal{font-family:var(--data);font-weight:700;font-size:30px;line-height:1}
 .thali-center .of{font-size:11.5px;color:var(--dim);margin-top:3px}
@@ -57,28 +55,52 @@ h1 span{font-weight:400;color:var(--dim)}
 .gauge .top b{font-weight:600}
 .gauge .top .num{font-family:var(--data)}
 .bar{height:8px;border-radius:5px;background:var(--track);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:5px;width:0%;transition:width .5s ease}
+.bar i{display:block;height:100%;border-radius:5px;width:0%;transition:width .4s ease}
 .g-p i{background:var(--mint)}.g-c i{background:var(--haldi)}.g-f i{background:var(--mirchi)}.g-fib i{background:var(--patta)}
 .gauge.done .top b::after{content:" ✓";color:var(--mint)}
 .gauge.over .top .num{color:var(--mirchi)}
 
+/* detector */
+.detector{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:13px;color:var(--dim);box-shadow:0 1px 3px rgba(16,42,66,.07)}
+.detector b{color:var(--paper)}
+.flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.flag{font-family:var(--data);font-size:11.5px;border-radius:999px;padding:2px 11px;border:1px solid var(--line);color:var(--dim)}
+.f-p{border-color:var(--mint);color:var(--mint)}
+.f-c{border-color:var(--haldi);color:var(--haldi)}
+.f-f{border-color:var(--mirchi);color:var(--mirchi)}
+.f-fib{border-color:var(--patta);color:var(--patta)}
+
 /* meals */
-.meal{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px;width:100%;text-align:left;box-shadow:0 1px 3px rgba(16,42,66,.07);transition:border-color .2s,background .2s}
-.meal:active{background:var(--card2)}
-.meal .tick{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;color:transparent;margin-top:1px;transition:all .2s}
+.meal{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;box-shadow:0 1px 3px rgba(16,42,66,.07);overflow:hidden;transition:border-color .2s}
 .meal.on{border-color:var(--mint)}
-.meal.on .tick{background:var(--mint);border-color:var(--mint);color:#fff}
-.meal .mtitle{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.meal .mtitle b{font-weight:600;font-size:15px}
-.meal .mtitle b small{font-weight:400;color:var(--dim);font-size:11.5px}
-.meal .kc{font-family:var(--data);font-size:12px;color:var(--dim);white-space:nowrap}
-.meal .food{font-size:12.5px;color:var(--dim);margin-top:2px}
-.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.mhead{display:flex;gap:12px;align-items:center;padding:12px 13px;width:100%}
+.tickbtn{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;color:transparent;transition:all .2s}
+.meal.on .tickbtn{background:var(--mint);border-color:var(--mint);color:#fff}
+.mexp{flex:1;display:flex;align-items:center;gap:8px;text-align:left;min-width:0}
+.mexp .mname{font-weight:600;font-size:15px}
+.mexp .mname small{font-weight:400;color:var(--dim);font-size:11.5px}
+.mexp .kc{font-family:var(--data);font-size:12.5px;color:var(--dim);margin-left:auto;white-space:nowrap}
+.mexp .chev{flex:none;color:var(--dim);font-size:13px;transition:transform .2s}
+.meal.open .chev{transform:rotate(180deg)}
+.msum{padding:0 13px 10px 53px;display:flex;gap:5px;flex-wrap:wrap}
 .chip{font-family:var(--data);font-size:11px;border-radius:6px;padding:2px 8px;font-weight:500}
 .ch-p{background:rgba(30,143,99,.12);color:var(--mint)}
 .ch-c{background:rgba(200,131,15,.14);color:var(--haldi)}
 .ch-f{background:rgba(199,85,58,.12);color:var(--mirchi)}
 .ch-fib{background:rgba(95,140,31,.14);color:var(--patta)}
+.mitems{display:none;border-top:1px solid var(--line);background:var(--card2);padding:6px 13px 10px}
+.meal.open .mitems{display:block}
+.item{display:flex;align-items:center;gap:10px;padding:7px 0}
+.item + .item{border-top:1px dashed var(--line)}
+.item .iname{flex:1;min-width:0}
+.item .iname .n{font-size:13.5px}
+.item .iname .per{font-family:var(--data);font-size:10.5px;color:var(--dim)}
+.stepper{display:flex;align-items:center;gap:2px;flex:none}
+.stepper button{width:32px;height:32px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:17px;font-weight:600;color:var(--paper);display:flex;align-items:center;justify-content:center}
+.stepper button:active{background:var(--ink)}
+.stepper .q{font-family:var(--data);font-size:13px;min-width:58px;text-align:center}
+.stepper .q small{color:var(--dim);font-size:10.5px}
+.mreset{font-size:11.5px;color:var(--dim);text-decoration:underline;padding:6px 0 2px;display:inline-block}
 
 /* extras */
 .extras{display:flex;gap:10px;margin-top:12px}
@@ -89,43 +111,30 @@ h1 span{font-weight:400;color:var(--dim)}
 .waistbox input{border:none;background:transparent;font-family:var(--data);font-size:16px;color:var(--paper);width:100%;padding:2px 0}
 .waistbox input:focus{outline:none}
 
-/* gap detector */
-.detector{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:13px;color:var(--dim);box-shadow:0 1px 3px rgba(16,42,66,.07)}
-.detector b{color:var(--paper)}
-.flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-.flag{font-family:var(--data);font-size:11.5px;border-radius:999px;padding:2px 11px;border:1px solid var(--line);color:var(--dim)}
-.f-p{border-color:var(--mint);color:var(--mint)}
-.f-c{border-color:var(--haldi);color:var(--haldi)}
-.f-f{border-color:var(--mirchi);color:var(--mirchi)}
-.f-fib{border-color:var(--patta);color:var(--patta)}
-
 /* history */
-.hday{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:9px;box-shadow:0 1px 3px rgba(16,42,66,.07)}
+.chartcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px 8px;margin-bottom:10px;box-shadow:0 1px 3px rgba(16,42,66,.07)}
+.chartcard .t{font-size:13px;font-weight:600;margin-bottom:4px}
+.chartcard svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 6px}
+.legend span{font-size:11.5px;color:var(--dim);display:flex;align-items:center;gap:5px}
+.legend i{width:10px;height:3px;border-radius:2px;display:inline-block}
+.hday{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 3px rgba(16,42,66,.07)}
 .hday .top{display:flex;justify-content:space-between;align-items:baseline}
 .hday .d{font-weight:600;font-size:14px}
 .hday .kc{font-family:var(--data);font-size:13px}
 .hday .kc b{color:var(--haldi)}
-.mealdots{display:flex;gap:4px;margin-top:7px}
+.mealdots{display:flex;gap:4px;margin-top:6px}
 .mdot{width:22px;height:6px;border-radius:3px;background:var(--track)}
 .mdot.on{background:var(--mint)}
-.hmacros{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
-.hday .meta{display:flex;gap:10px;font-size:12px;color:var(--dim);margin-top:7px;flex-wrap:wrap}
+.hmacros{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.hday .meta{display:flex;gap:10px;font-size:12px;color:var(--dim);margin-top:6px;flex-wrap:wrap}
 .hday .meta .ok{color:var(--mint);font-weight:600}
 .hday.today-card{border-color:var(--haldi)}
 .empty{padding:28px 10px;text-align:center;color:var(--dim);font-size:14px}
-.wsum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:12px;box-shadow:0 1px 3px rgba(16,42,66,.07)}
-.wsum .t{font-size:13px;font-weight:600;margin-bottom:8px}
-.wsum .cells{display:flex;text-align:center}
-.wsum .cell{flex:1}
-.wsum .cell b{font-family:var(--data);font-size:16px;display:block}
-.wsum .cell span{font-size:11px;color:var(--dim)}
-.wsum .c1 b{color:var(--haldi)}.wsum .c2 b{color:var(--mint)}.wsum .c3 b{color:var(--asmani)}
-
 .toolrow{display:flex;gap:8px;margin-top:14px}
 .toolrow button{flex:1;font-size:12.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:8px 10px;background:var(--card)}
 .toolrow button:active{background:var(--card2)}
 
-/* nav + toast */
 nav{position:fixed;bottom:0;left:0;right:0;background:rgba(223,233,242,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--dim);padding:6px;border-radius:12px;font-weight:600}
 nav button.active{color:var(--paper)}
@@ -150,7 +159,7 @@ nav button svg{width:22px;height:22px}
 
 <!-- TODAY -->
 <div class="page active" id="pageToday">
-  <div class="shead"><h2>Today's thali</h2><div class="rule"></div><div class="sub">tap meals to fill it</div></div>
+  <div class="shead"><h2>Today's thali</h2><div class="rule"></div><div class="sub">tick a plate · expand to adjust</div></div>
   <div class="thali-grid">
     <div class="thali" role="img" aria-label="Calorie ring for today">
       <svg viewBox="0 0 200 200">
@@ -175,7 +184,7 @@ nav button svg{width:22px;height:22px}
 
   <div class="detector" id="detector"></div>
 
-  <div class="shead"><h2>The four plates</h2><div class="rule"></div><div class="sub">same every day</div></div>
+  <div class="shead"><h2>The four plates</h2><div class="rule"></div><div class="sub">quantities are yours to tune</div></div>
   <div id="meals"></div>
 
   <div class="extras">
@@ -191,7 +200,20 @@ nav button svg{width:22px;height:22px}
 <!-- HISTORY -->
 <div class="page" id="pageHistory">
   <div class="shead"><h2>Last 7 days</h2><div class="rule"></div><div class="sub">full history kept on phone</div></div>
-  <div class="wsum" id="wsum"></div>
+  <div class="chartcard">
+    <div class="t">Calories</div>
+    <div id="kcalChart"></div>
+  </div>
+  <div class="chartcard">
+    <div class="t">Macros (g)</div>
+    <div class="legend">
+      <span><i style="background:var(--mint)"></i>Protein</span>
+      <span><i style="background:var(--haldi)"></i>Carbs</span>
+      <span><i style="background:var(--mirchi)"></i>Fat</span>
+      <span><i style="background:var(--patta)"></i>Fibre</span>
+    </div>
+    <div id="macroChart"></div>
+  </div>
   <div id="history"></div>
   <div class="toolrow">
     <button id="exportBtn">Backup data (download)</button>
@@ -216,58 +238,109 @@ nav button svg{width:22px;height:22px}
 <div class="toast" id="toast">Saved</div>
 
 <script>
+/* ============================================================
+   NUTRITION CONFIG — the single source of truth.
+   per = macros PER UNIT (per egg, per gram, per ml, per piece…)
+   step = increment per tap · def = plan default · max = sanity cap
+   ============================================================ */
 const TARGETS={kcal:2360,p:160,c:220,f:75,fib:35};
 const MEALS=[
- {name:"Breakfast",time:"8 am",food:"6 eggs · oats + seed blend · toned milk · banana · apple · 5 almonds · 3 walnuts",kcal:1070,p:54,c:85,f:54,fib:16},
- {name:"Lunch",time:"1 pm",food:"120 g chicken breast · 1 katori dal · salad",kcal:380,p:44,c:25,f:6,fib:7},
- {name:"Evening",time:"5 pm",food:"2 bananas · Epigamia Turbo shake",kcal:360,p:26,c:62,f:2,fib:6},
- {name:"Dinner",time:"8:30 pm",food:"Chicken / tofu / soybean · dal-rice or 3 chapatis",kcal:550,p:40,c:50,f:13,fib:7}
+ {name:"Breakfast",time:"8 am",items:[
+   {id:"eggs",   n:"Whole eggs",        unit:"egg",   step:1,  def:6,   max:12,  per:{k:72,  p:6.3, c:0.4, f:5,   fib:0}},
+   {id:"oats",   n:"Oats (dry)",        unit:"g",     step:5,  def:30,  max:120, per:{k:3.89,p:0.135,c:0.66,f:0.07,fib:0.105}},
+   {id:"seeds",  n:"Seed blend (4-mix)",unit:"tbsp",  step:0.5,def:2,   max:6,   per:{k:55,  p:2.2, c:2,   f:4.5, fib:2.5}},
+   {id:"milk",   n:"Toned milk",        unit:"ml",    step:50, def:200, max:500, per:{k:0.58,p:0.03, c:0.047,f:0.03,fib:0}},
+   {id:"ban_b",  n:"Banana",            unit:"pc",    step:1,  def:1,   max:4,   per:{k:105, p:1.3, c:27,  f:0.4, fib:3.1}},
+   {id:"apple",  n:"Apple",             unit:"pc",    step:1,  def:1,   max:3,   per:{k:95,  p:0.5, c:25,  f:0.3, fib:4.4}},
+   {id:"almond", n:"Almonds",           unit:"pc",    step:1,  def:5,   max:30,  per:{k:7,   p:0.26,c:0.25,f:0.6, fib:0.15}},
+   {id:"walnut", n:"Walnut halves",     unit:"pc",    step:1,  def:3,   max:12,  per:{k:13,  p:0.3, c:0.3, f:1.3, fib:0.1}}
+ ]},
+ {name:"Lunch",time:"1 pm",items:[
+   {id:"chick_l",n:"Chicken breast (raw)",unit:"g",   step:10, def:120, max:300, per:{k:1.65,p:0.31, c:0,   f:0.036,fib:0}},
+   {id:"dal_l",  n:"Dal",               unit:"katori",step:0.5,def:1,   max:3,   per:{k:140, p:7,   c:20,  f:2,   fib:4}},
+   {id:"salad",  n:"Salad plate",       unit:"plate", step:1,  def:1,   max:3,   per:{k:40,  p:1.5, c:8,   f:0.2, fib:3}}
+ ]},
+ {name:"Evening",time:"5 pm",items:[
+   {id:"ban_e",  n:"Banana",            unit:"pc",    step:1,  def:2,   max:4,   per:{k:105, p:1.3, c:27,  f:0.4, fib:3.1}},
+   {id:"shake",  n:"Epigamia Turbo shake",unit:"btl", step:1,  def:1,   max:2,   per:{k:150, p:25,  c:8,   f:2,   fib:0}}
+ ]},
+ {name:"Dinner",time:"8:30 pm",items:[
+   {id:"chick_d",n:"Chicken breast (raw)",unit:"g",   step:10, def:130, max:300, per:{k:1.65,p:0.31, c:0,   f:0.036,fib:0}},
+   {id:"paneer", n:"Paneer",            unit:"g",     step:25, def:0,   max:250, per:{k:2.65,p:0.18, c:0.03,f:0.20, fib:0}},
+   {id:"tofu",   n:"Tofu",              unit:"g",     step:25, def:0,   max:400, per:{k:1.0, p:0.14, c:0.02,f:0.05, fib:0.003}},
+   {id:"soy",    n:"Soybean (soaked)",  unit:"g",     step:25, def:0,   max:300, per:{k:1.72,p:0.16, c:0.11,f:0.09, fib:0.06}},
+   {id:"chapati",n:"Chapati",           unit:"pc",    step:1,  def:3,   max:6,   per:{k:85,  p:3,   c:15,  f:1,   fib:2}},
+   {id:"rice_d", n:"Cooked rice",       unit:"katori",step:0.5,def:0,   max:3,   per:{k:200, p:4,   c:44,  f:0.5, fib:0.6}},
+   {id:"dal_d",  n:"Dal",               unit:"katori",step:0.5,def:0,   max:3,   per:{k:140, p:7,   c:20,  f:2,   fib:4}}
+ ]}
 ];
 const WEEK=["Upper A — pull-ups, bench, rows, OHP","Lower A — squat, RDL, leg press","Rest — walk 20–30 min","Upper B — pulldown, incline press, raises","Lower B — deadlift, lunges, leg curl","Move — light conditioning","Rest — one free meal today"];
 const KEY="recomp_logs_v1";
 
+/* ---------- storage ---------- */
 function loadAll(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return{};}}
 function saveAll(d){localStorage.setItem(KEY,JSON.stringify(d));}
 function dateKey(d){return d.toISOString().slice(0,10);}
 function todayKey(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);}
+function blankDay(){return {meals:[false,false,false,false],qty:{},workout:false,waist:null};}
 
 let logs=loadAll();
 const tk=todayKey();
-if(!logs[tk])logs[tk]={meals:[false,false,false,false],workout:false,waist:null};
+if(!logs[tk])logs[tk]=blankDay();
+if(!logs[tk].qty)logs[tk].qty={};       // migrate old entries
 saveAll(logs);
 
 const $=id=>document.getElementById(id);
 const C=2*Math.PI*84;
-function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1200);}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1100);}
 function persist(){saveAll(logs);toast("Saved");renderToday();}
 
-function totals(e){let t={kcal:0,p:0,c:0,f:0,fib:0};e.meals.forEach((on,i)=>{if(on){const m=MEALS[i];t.kcal+=m.kcal;t.p+=m.p;t.c+=m.c;t.f+=m.f;t.fib+=m.fib;}});return t;}
+/* ---------- math ---------- */
+function qtyOf(entry,it){const q=entry.qty&&entry.qty[it.id];return q==null?it.def:q;}
+function mealTotals(entry,mi){
+  let t={k:0,p:0,c:0,f:0,fib:0};
+  MEALS[mi].items.forEach(it=>{
+    const q=qtyOf(entry,it);
+    t.k+=it.per.k*q;t.p+=it.per.p*q;t.c+=it.per.c*q;t.f+=it.per.f*q;t.fib+=it.per.fib*q;
+  });
+  return t;
+}
+function dayTotals(entry){
+  let t={k:0,p:0,c:0,f:0,fib:0};
+  MEALS.forEach((m,mi)=>{
+    if(!entry.meals[mi])return;
+    const mt=mealTotals(entry,mi);
+    t.k+=mt.k;t.p+=mt.p;t.c+=mt.c;t.f+=mt.f;t.fib+=mt.fib;
+  });
+  return {k:Math.round(t.k),p:Math.round(t.p),c:Math.round(t.c),f:Math.round(t.f),fib:Math.round(t.fib)};
+}
+function fmtQty(q,unit){return (q%1?q.toFixed(1):q)+" "+unit;}
 
-// ---------- today rendering ----------
+/* ---------- today ---------- */
 function renderToday(){
-  const e=logs[tk],t=totals(e);
+  const e=logs[tk];
   // ring
   let off=0;
-  MEALS.forEach((m,i)=>{
-    const frac=e.meals[i]?m.kcal/TARGETS.kcal:0;
-    const s=$("seg"+i);
+  MEALS.forEach((m,mi)=>{
+    const mk=mealTotals(e,mi).k;
+    const frac=e.meals[mi]?Math.min(mk/TARGETS.kcal,1):0;
+    const s=$("seg"+mi);
     s.setAttribute("stroke-dasharray",(frac*C)+" "+C);
     s.setAttribute("stroke-dashoffset",-off*C);
     s.style.opacity=frac?1:0;
-    if(e.meals[i])off+=m.kcal/TARGETS.kcal;
+    if(e.meals[mi])off=Math.min(off+mk/TARGETS.kcal,1);
   });
-  $("kcalNum").textContent=t.kcal.toLocaleString();
-  // gauges
+  const t=dayTotals(e);
+  $("kcalNum").textContent=t.k.toLocaleString();
   [["p","vp","bp","gp"],["c","vc","bc","gc"],["f","vf","bf","gf"],["fib","vfib","bfib","gfib"]].forEach(([k,v,b,g])=>{
-    $(v).textContent=Math.round(t[k]);
+    $(v).textContent=t[k];
     $(b).style.width=Math.min(100,t[k]/TARGETS[k]*100)+"%";
     $(g).classList.toggle("done",t[k]>=TARGETS[k]*0.9&&t[k]<=TARGETS[k]*1.25);
     $(g).classList.toggle("over",t[k]>TARGETS[k]*1.25);
   });
   // detector
   const det=$("detector");
-  const logged=e.meals.some(Boolean);
-  if(!logged){det.innerHTML="Log your meals — I'll flag any macro running short.";}
+  if(!e.meals.some(Boolean)){det.innerHTML="Log your plates — I'll flag any macro running short.";}
   else{
     const gaps=[];
     [["p","protein","f-p"],["c","carbs","f-c"],["f","fat","f-f"],["fib","fibre","f-fib"]].forEach(([k,l,c])=>{
@@ -276,31 +349,70 @@ function renderToday(){
     });
     det.innerHTML=gaps.length?`<b>Still to eat today:</b><div class="flags">${gaps.join("")}</div>`:"<b>All macros on target.</b> Go to sleep a champion.";
   }
-  // meal cards + extras
-  document.querySelectorAll(".meal").forEach((b,i)=>{
-    b.classList.toggle("on",e.meals[i]);
-    b.setAttribute("aria-pressed",e.meals[i]);
+  // per-meal header numbers + chips + steppers
+  MEALS.forEach((m,mi)=>{
+    const mt=mealTotals(logs[tk],mi);
+    $("mk"+mi).textContent=Math.round(mt.k)+" kcal";
+    $("ms"+mi).innerHTML=
+      `<span class="chip ch-p">P ${Math.round(mt.p)}</span><span class="chip ch-c">C ${Math.round(mt.c)}</span>`+
+      `<span class="chip ch-f">F ${Math.round(mt.f)}</span><span class="chip ch-fib">Fib ${Math.round(mt.fib)}</span>`;
+    document.querySelectorAll(`[data-meal="${mi}"] .qv`).forEach(el=>{
+      const it=MEALS[mi].items[+el.dataset.item];
+      el.innerHTML=fmtQty(qtyOf(logs[tk],it),it.unit);
+    });
+    const card=document.querySelector(`[data-meal="${mi}"]`);
+    card.classList.toggle("on",logs[tk].meals[mi]);
   });
   $("woBtn").classList.toggle("on",e.workout);
   $("woBtn").textContent=e.workout?"🏋️ Workout done ✓":"🏋️ Workout done";
 }
 
-// build meal cards
+/* build meal cards */
 const mealsEl=$("meals");
-MEALS.forEach((m,i)=>{
-  const b=document.createElement("button");
-  b.className="meal";b.setAttribute("aria-pressed","false");
-  b.innerHTML=`<span class="tick" aria-hidden="true">✓</span>
-    <span style="flex:1">
-      <span class="mtitle"><b>${m.name} <small>· ${m.time}</small></b><span class="kc">${m.kcal} kcal</span></span>
-      <span class="food">${m.food}</span>
-      <span class="chips">
-        <span class="chip ch-p">P ${m.p}</span><span class="chip ch-c">C ${m.c}</span>
-        <span class="chip ch-f">F ${m.f}</span><span class="chip ch-fib">Fib ${m.fib}</span>
-      </span>
-    </span>`;
-  b.addEventListener("click",()=>{logs[tk].meals[i]=!logs[tk].meals[i];persist();});
-  mealsEl.appendChild(b);
+MEALS.forEach((m,mi)=>{
+  const card=document.createElement("div");
+  card.className="meal";card.dataset.meal=mi;
+  const items=m.items.map((it,ii)=>`
+    <div class="item">
+      <div class="iname">
+        <div class="n">${it.n}</div>
+        <div class="per">${it.per.k<10?Math.round(it.per.k*100)/100+" kcal/"+it.unit:Math.round(it.per.k)+" kcal/"+it.unit} · P ${it.per.p}</div>
+      </div>
+      <div class="stepper">
+        <button data-act="dec" data-item="${ii}" aria-label="Decrease ${it.n}">−</button>
+        <span class="q qv" data-item="${ii}"></span>
+        <button data-act="inc" data-item="${ii}" aria-label="Increase ${it.n}">+</button>
+      </div>
+    </div>`).join("");
+  card.innerHTML=`
+    <div class="mhead">
+      <button class="tickbtn" data-act="tick" aria-label="Log ${m.name}">✓</button>
+      <button class="mexp" data-act="exp">
+        <span class="mname">${m.name} <small>· ${m.time}</small></span>
+        <span class="kc" id="mk${mi}"></span>
+        <span class="chev">▾</span>
+      </button>
+    </div>
+    <div class="msum" id="ms${mi}"></div>
+    <div class="mitems">${items}<button class="mreset" data-act="reset">Reset to plan quantities</button></div>`;
+  card.addEventListener("click",ev=>{
+    const b=ev.target.closest("button");if(!b)return;
+    const act=b.dataset.act;
+    if(act==="tick"){logs[tk].meals[mi]=!logs[tk].meals[mi];persist();}
+    else if(act==="exp"){card.classList.toggle("open");}
+    else if(act==="reset"){
+      MEALS[mi].items.forEach(it=>{delete logs[tk].qty[it.id];});
+      persist();
+    }
+    else if(act==="inc"||act==="dec"){
+      const it=MEALS[mi].items[+b.dataset.item];
+      let q=qtyOf(logs[tk],it)+(act==="inc"?it.step:-it.step);
+      q=Math.max(0,Math.min(it.max,Math.round(q*100)/100));
+      logs[tk].qty[it.id]=q;
+      persist();
+    }
+  });
+  mealsEl.appendChild(card);
 });
 $("woBtn").addEventListener("click",()=>{logs[tk].workout=!logs[tk].workout;persist();});
 $("waist").addEventListener("change",()=>{
@@ -308,25 +420,76 @@ $("waist").addEventListener("change",()=>{
   logs[tk].waist=(v>=60&&v<=120)?v:null;persist();
 });
 
-// ---------- history ----------
+/* ---------- history + charts ---------- */
+function last7(){
+  const out=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date(tk);d.setDate(d.getDate()-i);
+    const k=dateKey(d);
+    const e=logs[k];
+    out.push({key:k,label:d.toLocaleDateString("en-IN",{weekday:"short"})[0]+d.toLocaleDateString("en-IN",{weekday:"short"})[1],
+      entry:e||null,tot:e?dayTotals(e):{k:0,p:0,c:0,f:0,fib:0}});
+  }
+  return out;
+}
+function kcalChartSVG(days){
+  const W=460,H=170,pad={l:8,r:8,t:14,b:22};
+  const iw=W-pad.l-pad.r, ih=H-pad.t-pad.b;
+  const maxV=Math.max(TARGETS.kcal*1.15,...days.map(d=>d.tot.k));
+  const bw=iw/7*0.56, gap=iw/7;
+  const ty=pad.t+ih-(TARGETS.kcal/maxV)*ih;
+  let bars="",labels="";
+  days.forEach((d,i)=>{
+    const h=(d.tot.k/maxV)*ih, x=pad.l+gap*i+(gap-bw)/2, y=pad.t+ih-h;
+    const col=d.tot.k? (Math.abs(d.tot.k-TARGETS.kcal)<=TARGETS.kcal*0.08?"#1E8F63":"#C8830F") : "#C9D9E7";
+    bars+=`<rect x="${x}" y="${d.tot.k?y:pad.t+ih-3}" width="${bw}" height="${d.tot.k?h:3}" rx="4" fill="${col}"/>`;
+    if(d.tot.k)bars+=`<text x="${x+bw/2}" y="${y-4}" font-size="9.5" text-anchor="middle" fill="#5B7387" font-family="Space Grotesk,monospace">${(d.tot.k/1000).toFixed(1)}k</text>`;
+    labels+=`<text x="${x+bw/2}" y="${H-6}" font-size="10" text-anchor="middle" fill="#5B7387">${d.label}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Calories per day, last 7 days">
+    <line x1="${pad.l}" y1="${ty}" x2="${W-pad.r}" y2="${ty}" stroke="#C7553A" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="${W-pad.r}" y="${ty-4}" font-size="9.5" text-anchor="end" fill="#C7553A" font-family="Space Grotesk,monospace">target 2,360</text>
+    ${bars}${labels}</svg>`;
+}
+function macroChartSVG(days){
+  const W=460,H=190,pad={l:26,r:8,t:10,b:22};
+  const iw=W-pad.l-pad.r, ih=H-pad.t-pad.b;
+  const maxV=Math.max(TARGETS.c*1.15,...days.map(d=>Math.max(d.tot.p,d.tot.c,d.tot.f,d.tot.fib)));
+  const x=i=>pad.l+iw/6*i;
+  const y=v=>pad.t+ih-(v/maxV)*ih;
+  const series=[["p","#1E8F63"],["c","#C8830F"],["f","#C7553A"],["fib","#5F8C1F"]];
+  let grid="",labels="",lines="";
+  [0,.5,1].forEach(f=>{
+    const v=Math.round(maxV*f), yy=y(v);
+    grid+=`<line x1="${pad.l}" y1="${yy}" x2="${W-pad.r}" y2="${yy}" stroke="#C9D9E7" stroke-width="1"/>
+           <text x="${pad.l-5}" y="${yy+3}" font-size="9" text-anchor="end" fill="#5B7387" font-family="Space Grotesk,monospace">${v}</text>`;
+  });
+  days.forEach((d,i)=>{labels+=`<text x="${x(i)}" y="${H-6}" font-size="10" text-anchor="middle" fill="#5B7387">${d.label}</text>`;});
+  series.forEach(([k,col])=>{
+    const pts=days.map((d,i)=>[x(i),y(d.tot[k])]);
+    const path=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
+    lines+=`<path d="${path}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>`;
+    pts.forEach((p,i)=>{if(days[i].tot.k)lines+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${col}"/>`;});
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Macros per day, last 7 days">${grid}${lines}${labels}</svg>`;
+}
 function renderHistory(){
+  const days=last7();
+  $("kcalChart").innerHTML=kcalChartSVG(days);
+  $("macroChart").innerHTML=macroChartSVG(days);
   const el=$("history");el.innerHTML="";
-  const days=[];
-  for(let i=0;i<7;i++){const d=new Date(tk);d.setDate(d.getDate()-i);days.push(dateKey(d));}
-  let any=false,sumK=0,sumP=0,wo=0,counted=0;
-  days.forEach(k=>{
-    const e=logs[k];if(!e&&k!==tk)return;
+  let any=false;
+  [...days].reverse().forEach(d=>{
+    if(!d.entry&&d.key!==tk)return;
     any=true;
-    const entry=e||{meals:[false,false,false,false],workout:false,waist:null};
-    const t=totals(entry);
-    if(entry.meals.some(Boolean)){sumK+=t.kcal;sumP+=t.p;counted++;}
-    if(entry.workout)wo++;
-    const d=new Date(k);
-    const label=k===tk?"Today":d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+    const entry=d.entry||blankDay();
+    const t=d.entry?d.tot:{k:0,p:0,c:0,f:0,fib:0};
+    const dd=new Date(d.key);
+    const label=d.key===tk?"Today":dd.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
     const card=document.createElement("div");
-    card.className="hday"+(k===tk?" today-card":"");
+    card.className="hday"+(d.key===tk?" today-card":"");
     card.innerHTML=`
-      <div class="top"><div class="d">${label}</div><div class="kc"><b>${t.kcal.toLocaleString()}</b> kcal</div></div>
+      <div class="top"><div class="d">${label}</div><div class="kc"><b>${t.k.toLocaleString()}</b> kcal</div></div>
       <div class="mealdots">${entry.meals.map(on=>`<span class="mdot ${on?"on":""}"></span>`).join("")}</div>
       <div class="hmacros">
         <span class="chip ch-p">P ${t.p}</span><span class="chip ch-c">C ${t.c}</span>
@@ -339,16 +502,9 @@ function renderHistory(){
     el.appendChild(card);
   });
   if(!any)el.innerHTML='<div class="empty">No days logged yet. Today is day one.</div>';
-  // weekly summary
-  $("wsum").innerHTML=`<div class="t">This week's averages</div>
-    <div class="cells">
-      <div class="cell c1"><b>${counted?Math.round(sumK/counted).toLocaleString():"—"}</b><span>avg kcal</span></div>
-      <div class="cell c2"><b>${counted?Math.round(sumP/counted):"—"} g</b><span>avg protein</span></div>
-      <div class="cell c3"><b>${wo}/7</b><span>workouts</span></div>
-    </div>`;
 }
 
-// ---------- backup / restore ----------
+/* ---------- backup / restore ---------- */
 $("exportBtn").addEventListener("click",()=>{
   const blob=new Blob([JSON.stringify(logs,null,1)],{type:"application/json"});
   const a=document.createElement("a");
@@ -364,7 +520,8 @@ $("importFile").addEventListener("change",e=>{
   r.onload=()=>{try{
       const data=JSON.parse(r.result);
       logs={...data,...logs};
-      if(!logs[tk])logs[tk]={meals:[false,false,false,false],workout:false,waist:null};
+      if(!logs[tk])logs[tk]=blankDay();
+      if(!logs[tk].qty)logs[tk].qty={};
       saveAll(logs);renderToday();renderHistory();
       $("waist").value=logs[tk].waist??"";
       toast("Backup restored");
@@ -372,7 +529,7 @@ $("importFile").addEventListener("change",e=>{
   r.readAsText(f);
 });
 
-// ---------- nav ----------
+/* ---------- nav ---------- */
 function show(p){
   $("pageToday").classList.toggle("active",p==="t");
   $("pageHistory").classList.toggle("active",p==="h");
@@ -383,11 +540,10 @@ function show(p){
 $("navToday").addEventListener("click",()=>show("t"));
 $("navHistory").addEventListener("click",()=>show("h"));
 
-// ---------- init ----------
+/* ---------- init ---------- */
 const now=new Date();
 $("hdate").textContent=now.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
-const dow=(now.getDay()+6)%7;
-$("mission").innerHTML=`Today: <b>${WEEK[dow]}</b>`;
+$("mission").innerHTML=`Today: <b>${WEEK[(now.getDay()+6)%7]}</b>`;
 $("waist").value=logs[tk].waist??"";
 renderToday();renderHistory();
 
