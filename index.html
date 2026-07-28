@@ -211,11 +211,21 @@ h1 span{font-weight:400;color:var(--dim)}
 nav{position:fixed;bottom:0;left:0;right:0;background:rgba(223,233,242,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--dim);padding:6px;border-radius:12px;font-weight:600}
 nav button.active{color:var(--paper)}
+#navToday.active{color:#B26F00;background:rgba(200,131,15,.14)}
+#navTrain.active{color:#177A54;background:rgba(30,143,99,.13)}
+#navHistory.active{color:#25659B;background:rgba(47,116,174,.13)}
 nav button svg{width:22px;height:22px}
 .page{display:none}
 .page.active{display:block}
 .toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:var(--paper);color:#F2F8FD;font-size:13px;border-radius:999px;padding:8px 18px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1}
+.saverow{display:flex;align-items:center;gap:12px;margin-top:12px}
+.savebtn{background:var(--haldi);color:#fff;font-weight:600;font-size:14px;border-radius:12px;padding:11px 18px;box-shadow:0 1px 3px rgba(16,42,66,.12)}
+.savebtn:active{filter:brightness(.92)}
+.savedline{font-size:12px;color:var(--dim);font-family:var(--data)}
+.dangerrow{margin-top:10px;text-align:center}
+.danger{font-size:12.5px;color:var(--mirchi);border:1px solid rgba(199,85,58,.4);border-radius:999px;padding:8px 16px;background:var(--card)}
+.danger.arm{background:var(--mirchi);color:#fff;border-color:var(--mirchi);font-weight:600}
 .motto{margin:26px 0 6px;text-align:center;font-family:var(--disp);font-style:italic;font-size:14px;color:var(--dim)}
 .motto b{color:var(--paper);font-weight:600}
 </style>
@@ -275,6 +285,10 @@ nav button svg{width:22px;height:22px}
       <input type="number" id="waist" inputmode="decimal" step="0.5" min="60" max="120" placeholder="—">
     </div>
   </div>
+  <div class="saverow">
+    <button class="savebtn" id="saveBtn">💾 Save day</button>
+    <span class="savedline" id="savedAt"></span>
+  </div>
   <div class="motto">Same plate. Same lifts. <b>Different body.</b></div>
 </div>
 
@@ -329,6 +343,7 @@ nav button svg{width:22px;height:22px}
     <button id="importBtn">Restore backup</button>
     <input type="file" id="importFile" accept=".json" hidden>
   </div>
+  <div class="dangerrow"><button class="danger" id="wipeBtn">Erase all data</button></div>
 </div>
 
 </div>
@@ -427,7 +442,7 @@ function loadAll(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e
 function saveAll(d){localStorage.setItem(KEY,JSON.stringify(d));}
 function dateKey(d){return d.toISOString().slice(0,10);}
 function todayKey(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);}
-function blankDay(){return {meals:[false,false,false,false],qty:{},snacks:{},backup:0,ex:{},workout:false,waist:null};}
+function blankDay(){return {meals:[false,false,false,false],qty:{},snacks:{},backup:0,ex:{},workout:false,waist:null,savedAt:null};}
 
 let logs=loadAll();
 const tk=todayKey();
@@ -439,7 +454,11 @@ saveAll(logs);
 const $=id=>document.getElementById(id);
 const C=2*Math.PI*84;
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1100);}
-function persist(){saveAll(logs);toast("Saved");renderToday();}
+function persist(){logs[tk].savedAt=new Date().toISOString();saveAll(logs);toast("Saved");renderToday();updateSavedAt();}
+function updateSavedAt(){
+  const s=logs[tk].savedAt;
+  $("savedAt").textContent=s?"Last saved "+new Date(s).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}):"Every tap saves instantly";
+}
 
 /* ---------- math ---------- */
 function qtyOf(entry,it){const q=entry.qty&&entry.qty[it.id];return q==null?it.def:q;}
@@ -807,7 +826,32 @@ $("mission").innerHTML=tw.ex
  ?`Today: <b>${tw.d} — ${tw.tag}</b> · 160 g protein · lights out 11:30 pm`
  :`Today: <b>${tw.tag} day</b> — ${tw.note}`;
 $("waist").value=logs[tk].waist??"";
+updateSavedAt();
 renderToday();renderWeek();renderHistory();
+
+/* explicit save */
+$("saveBtn").addEventListener("click",()=>{persist();toast("Day saved ✓");});
+
+/* erase all — two-tap confirm */
+let wipeArmed=null;
+$("wipeBtn").addEventListener("click",()=>{
+  const b=$("wipeBtn");
+  if(!wipeArmed){
+    b.classList.add("arm");b.textContent="Tap again to erase EVERYTHING";
+    wipeArmed=setTimeout(()=>{b.classList.remove("arm");b.textContent="Erase all data";wipeArmed=null;},4000);
+  }else{
+    clearTimeout(wipeArmed);wipeArmed=null;
+    localStorage.removeItem(KEY);
+    logs={};logs[tk]=blankDay();saveAll(logs);
+    b.classList.remove("arm");b.textContent="Erase all data";
+    renderToday();renderWeek();renderHistory();updateSavedAt();
+    $("waist").value="";
+    toast("All data erased");
+  }
+});
+
+/* midnight rollover — if the app is open past 12:00 am, start the new day */
+setInterval(()=>{if(todayKey()!==tk)location.reload();},60000);
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script>
