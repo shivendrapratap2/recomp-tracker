@@ -227,6 +227,66 @@ nav button svg{width:22px;height:22px}
 .danger{font-size:12.5px;color:var(--mirchi);border:1px solid rgba(199,85,58,.4);border-radius:999px;padding:8px 16px;background:var(--card)}
 .danger.arm{background:var(--mirchi);color:#fff;border-color:var(--mirchi);font-weight:600}
 .motto{margin:26px 0 6px;text-align:center;font-family:var(--disp);font-style:italic;font-size:14px;color:var(--dim)}
+.reportbtn{background:var(--paper);color:#F2F8FD;font-weight:600;font-size:14px;border-radius:12px;padding:11px 16px;box-shadow:0 1px 3px rgba(16,42,66,.12)}
+.pdfbtn{font-size:11px;color:var(--asmani);border:1px solid rgba(47,116,174,.35);border-radius:999px;padding:2px 10px;background:var(--card2)}
+
+/* ---------- printable day report ---------- */
+#report{display:none}
+@page{size:A4;margin:8mm}
+@media print{
+  body{background:#fff!important;padding:0!important}
+  body.printing .wrap,body.printing nav,body.printing .toast{display:none!important}
+  body.printing #report{display:block}
+}
+.rp,.rp *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
+.rp{font-family:var(--body);color:#13293D;background:#DCE8F2;padding:16px;border-radius:0}
+.rp-head{background:#13293D;border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;gap:10px}
+.rp-head .eb{font-family:var(--data);font-size:8px;letter-spacing:.2em;color:#E8B94D;text-transform:uppercase}
+.rp-head h2{font-family:var(--disp);font-weight:800;font-size:22px;color:#fff;margin:2px 0}
+.rp-head .mi{font-size:9px;color:#9DB4CE}
+.rp-head .rt{text-align:right}
+.rp-head .dt{font-size:11px;font-weight:600;color:#fff}
+.rp-head .tg{font-size:8.5px;color:#9DB4CE;margin-top:2px}
+.rp-chips{display:flex;gap:5px;justify-content:flex-end;margin-top:7px}
+.rp-chip{font-size:7.5px;font-weight:600;color:#fff;background:#1E8F63;border-radius:999px;padding:2px 8px}
+.rp-chip.off{background:#3A526B}
+.rp-panel{background:#F4F9FC;border:1px solid #C3D5E4;border-radius:14px;margin-top:10px;padding:12px;display:flex;gap:16px;align-items:center}
+.rp-donut{position:relative;width:118px;height:118px;flex:none}
+.rp-donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rp-donut .ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rp-donut .ctr b{font-family:var(--data);font-size:17px}
+.rp-donut .ctr span{font-size:7px;color:#5B7387}
+.rp-gauges{flex:1;display:flex;flex-direction:column;gap:8px}
+.rp-g .t{display:flex;justify-content:space-between;font-size:9px;margin-bottom:3px}
+.rp-g .t b{font-weight:700}
+.rp-g .t .v{font-family:var(--data);font-weight:700}
+.rp-g .bar{height:5px;border-radius:3px;background:#C9D9E7}
+.rp-g .bar i{display:block;height:100%;border-radius:3px}
+.rp-cols{display:flex;gap:10px;margin-top:10px;align-items:flex-start}
+.rp-col{flex:1;display:flex;flex-direction:column;gap:10px}
+.rp-meal{background:#F4F9FC;border:1px solid #C3D5E4;border-left:4px solid #999;border-radius:12px;padding:10px 12px}
+.rp-meal .mh{display:flex;justify-content:space-between;align-items:baseline}
+.rp-meal .mh b{font-size:11px;font-weight:700}
+.rp-meal .mh b small{font-weight:400;color:#5B7387;font-size:7.5px}
+.rp-meal .mh .k{font-family:var(--data);font-size:9px;font-weight:700}
+.rp-it{display:flex;justify-content:space-between;gap:6px;font-size:8px;padding:2.5px 0;border-bottom:1px dashed #DCE6EF}
+.rp-it .nm{flex:1}
+.rp-it .qy{color:#5B7387;flex:none}
+.rp-it .mc{font-family:var(--data);font-size:7px;color:#5B7387;flex:none}
+.rp-mchips{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.rp-mc{font-family:var(--data);font-size:7px;font-weight:700;border-radius:5px;padding:1.5px 6px}
+.mc-p{background:#DCEEE6;color:#1E8F63}.mc-c{background:#F3E4C8;color:#B26F00}
+.mc-f{background:#F2DDD6;color:#C7553A}.mc-fib{background:#E4ECD4;color:#5F8C1F}
+.rp-skip{color:#5B7387;font-size:8.5px;font-style:italic;padding:4px 0}
+.rp-total{background:#13293D;border-radius:14px;margin-top:10px;padding:12px 18px;display:flex;align-items:center;gap:14px}
+.rp-total .lk .lbl{font-family:var(--data);font-size:7.5px;letter-spacing:.15em;color:#E8B94D;text-transform:uppercase}
+.rp-total .lk .big{font-family:var(--data);font-size:17px;font-weight:700;color:#fff}
+.rp-total .cells{flex:1;display:flex}
+.rp-total .cell{flex:1;text-align:center}
+.rp-total .cell .n{font-size:7.5px;color:#9DB4CE}
+.rp-total .cell .v{font-family:var(--data);font-size:12px;font-weight:700}
+.rp-total .cell .tg2{font-size:6.5px;color:#7A93AE}
+.rp-foot{text-align:center;font-size:8px;color:#5B7387;font-style:italic;margin-top:10px}
 .motto b{color:var(--paper);font-weight:600}
 </style>
 </head>
@@ -287,6 +347,7 @@ nav button svg{width:22px;height:22px}
   </div>
   <div class="saverow">
     <button class="savebtn" id="saveBtn">💾 Save day</button>
+    <button class="reportbtn" id="reportBtn">📄 Report</button>
     <span class="savedline" id="savedAt"></span>
   </div>
   <div class="motto">Same plate. Same lifts. <b>Different body.</b></div>
@@ -347,6 +408,8 @@ nav button svg{width:22px;height:22px}
 </div>
 
 </div>
+
+<div id="report" aria-hidden="true"></div>
 
 <nav>
   <button id="navToday" class="active" aria-label="Today">
@@ -772,6 +835,7 @@ function renderHistory(){
         <span class="${entry.workout?"ok":""}">${entry.workout?"workout ✓":"no workout"}</span>
         ${nSnacks?`<span>+${nSnacks} snack${nSnacks>1?"s":""}</span>`:""}
         ${entry.waist?`<span>waist ${entry.waist} cm</span>`:""}
+        <button class="pdfbtn" data-key="${d.key}">📄 PDF</button>
       </div>`;
     el.appendChild(card);
   });
@@ -831,6 +895,123 @@ renderToday();renderWeek();renderHistory();
 
 /* explicit save */
 $("saveBtn").addEventListener("click",()=>{persist();toast("Day saved ✓");});
+
+/* ---------- day report (print to PDF) ---------- */
+const SEGC=["#D99417","#D0603F","#4B8CC6","#22A374"];
+function rpMealBlock(entry,mi,accent){
+  const m=MEALS[mi];
+  if(!entry.meals[mi])return `<div class="rp-meal" style="border-left-color:#B9C9D8">
+    <div class="mh"><b>${m.name} <small>· ${m.time}</small></b><span class="k" style="color:#5B7387">—</span></div>
+    <div class="rp-skip">Not logged / skipped</div></div>`;
+  const mt=mealTotals(entry,mi);
+  const rows=m.items.filter(it=>qtyOf(entry,it)>0).map(it=>{
+    const q=qtyOf(entry,it);
+    return `<div class="rp-it"><span class="nm">${it.n}</span><span class="qy">${fmtQty(q,it.unit)}</span>
+      <span class="mc">${Math.round(it.per.k*q)}k · P${Math.round(it.per.p*q)} C${Math.round(it.per.c*q)} F${Math.round(it.per.f*q)} Fb${Math.round(it.per.fib*q)}</span></div>`;
+  }).join("");
+  return `<div class="rp-meal" style="border-left-color:${accent}">
+    <div class="mh"><b>${m.name} <small>· ${m.time}</small></b><span class="k" style="color:${accent}">${Math.round(mt.k)} kcal</span></div>
+    ${rows}
+    <div class="rp-mchips">
+      <span class="rp-mc mc-p">P ${Math.round(mt.p)}</span><span class="rp-mc mc-c">C ${Math.round(mt.c)}</span>
+      <span class="rp-mc mc-f">F ${Math.round(mt.f)}</span><span class="rp-mc mc-fib">Fib ${Math.round(mt.fib)}</span>
+    </div></div>`;
+}
+function buildReport(key){
+  const entry=logs[key]||blankDay();
+  const t=dayTotals(entry);
+  const d=new Date(key);
+  const w=WEEK[(d.getDay()+6)%7];
+  const dateStr=d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  /* donut segments */
+  const R=50,CC=2*Math.PI*R;let off=0,segs="";
+  MEALS.forEach((m,mi)=>{
+    if(!entry.meals[mi])return;
+    const frac=Math.min(mealTotals(entry,mi).k/TARGETS.kcal,1-off);
+    segs+=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="${SEGC[mi]}" stroke-width="16" stroke-dasharray="${frac*CC} ${CC}" stroke-dashoffset="${-off*CC}"/>`;
+    off+=frac;
+  });
+  const sk=snackKcal(entry),sfrac=Math.min(sk/TARGETS.kcal,Math.max(0,1-off));
+  if(sfrac>0)segs+=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="#8A80D8" stroke-width="16" stroke-dasharray="${sfrac*CC} ${CC}" stroke-dashoffset="${-off*CC}"/>`;
+  /* gauges */
+  const gcol={p:"#1E8F63",c:"#C8830F",f:"#C7553A",fib:"#5F8C1F"};
+  const gnames={p:"Protein",c:"Carbs",f:"Fat",fib:"Fibre"};
+  const gauges=["p","c","f","fib"].map(k=>{
+    const ok=t[k]>=TARGETS[k]*0.9&&t[k]<=TARGETS[k]*1.25;
+    return `<div class="rp-g"><div class="t"><b>${gnames[k]}${ok?" ✓":""}</b><span class="v" style="color:${gcol[k]}">${t[k]} / ${TARGETS[k]} g</span></div>
+      <div class="bar"><i style="width:${Math.min(100,t[k]/TARGETS[k]*100)}%;background:${gcol[k]}"></i></div></div>`;
+  }).join("");
+  /* snacks block */
+  let snackRows="",st={k:0,p:0,c:0,f:0,fib:0},anySnack=false;
+  Object.entries(entry.snacks||{}).forEach(([id,n])=>{
+    const s=SNACK_BY_ID[id];if(!s||!n)return;anySnack=true;
+    ["k","p","c","f","fib"].forEach(x=>st[x]+=s.per[x]*n);
+    snackRows+=`<div class="rp-it"><span class="nm">${s.n}${n>1?" ×"+n:""}</span>
+      <span class="mc">${Math.round(s.per.k*n)}k · P${Math.round(s.per.p*n)} C${Math.round(s.per.c*n)} F${Math.round(s.per.f*n)} Fb${Math.round(s.per.fib*n)}</span></div>`;
+  });
+  if(entry.backup){anySnack=true;["k","p","c","f","fib"].forEach(x=>st[x]+=BACKUP[x]*entry.backup);
+    snackRows+=`<div class="rp-it"><span class="nm">Backup plate</span><span class="mc">${BACKUP.k}k · P${BACKUP.p} C${BACKUP.c} F${BACKUP.f} Fb${BACKUP.fib}</span></div>`;}
+  const snackBlock=anySnack?`<div class="rp-meal" style="border-left-color:#8A80D8">
+    <div class="mh"><b>Rescue snacks</b><span class="k" style="color:#8A80D8">${Math.round(st.k)} kcal</span></div>${snackRows}
+    <div class="rp-mchips">
+      <span class="rp-mc mc-p">P ${Math.round(st.p)}</span><span class="rp-mc mc-c">C ${Math.round(st.c)}</span>
+      <span class="rp-mc mc-f">F ${Math.round(st.f)}</span><span class="rp-mc mc-fib">Fib ${Math.round(st.fib)}</span>
+    </div></div>`:"";
+  return `<div class="rp">
+    <div class="rp-head">
+      <div>
+        <div class="eb">Shivendra · Phase 1 · Recomp</div>
+        <h2>Daily Report</h2>
+        <div class="mi">${w.d} — ${w.tag}${w.ex?"":" · "+(w.note||"")}</div>
+      </div>
+      <div class="rt">
+        <div class="dt">${dateStr}</div>
+        <div class="tg">Target ${TARGETS.kcal.toLocaleString()} kcal · ${TARGETS.p} g protein</div>
+        <div class="rp-chips">
+          <span class="rp-chip ${entry.workout?"":"off"}">${entry.workout?"Workout done":"No workout"}</span>
+          ${entry.waist?`<span class="rp-chip">Waist ${entry.waist} cm</span>`:""}
+        </div>
+      </div>
+    </div>
+    <div class="rp-panel">
+      <div class="rp-donut">
+        <svg viewBox="0 0 120 120" style="transform:rotate(-90deg)">
+          <circle cx="60" cy="60" r="${R}" fill="none" stroke="#C9D9E7" stroke-width="16"/>${segs}
+        </svg>
+        <div class="ctr"><b>${t.k.toLocaleString()}</b><span>of ${TARGETS.kcal.toLocaleString()} kcal</span></div>
+      </div>
+      <div class="rp-gauges">${gauges}</div>
+    </div>
+    <div class="rp-cols">
+      <div class="rp-col">${rpMealBlock(entry,0,SEGC[0])}${snackBlock}</div>
+      <div class="rp-col">${rpMealBlock(entry,1,SEGC[1])}${rpMealBlock(entry,2,SEGC[2])}${rpMealBlock(entry,3,SEGC[3])}</div>
+    </div>
+    <div class="rp-total">
+      <div class="lk"><div class="lbl">Day total</div><div class="big">${t.k.toLocaleString()} kcal</div></div>
+      <div class="cells">
+        <div class="cell"><div class="n">Protein</div><div class="v" style="color:#7FD4B0">${t.p} g</div><div class="tg2">target ${TARGETS.p} g</div></div>
+        <div class="cell"><div class="n">Carbs</div><div class="v" style="color:#F0C56A">${t.c} g</div><div class="tg2">target ${TARGETS.c} g</div></div>
+        <div class="cell"><div class="n">Fat</div><div class="v" style="color:#F0997B">${t.f} g</div><div class="tg2">target ${TARGETS.f} g</div></div>
+        <div class="cell"><div class="n">Fibre</div><div class="v" style="color:#B4D97E">${t.fib} g</div><div class="tg2">target ${TARGETS.fib} g</div></div>
+      </div>
+    </div>
+    <div class="rp-foot">Same plate. Same lifts. Different body. — Recomp Tracker</div>
+  </div>`;
+}
+function makeReport(key){
+  $("report").innerHTML=buildReport(key);
+  document.body.classList.add("printing");
+  const oldTitle=document.title;
+  document.title="recomp-report-"+key;
+  const done=()=>{document.body.classList.remove("printing");document.title=oldTitle;window.removeEventListener("afterprint",done);};
+  window.addEventListener("afterprint",done);
+  setTimeout(()=>window.print(),60);
+}
+$("reportBtn").addEventListener("click",()=>makeReport(tk));
+$("history").addEventListener("click",e=>{
+  const b=e.target.closest(".pdfbtn");
+  if(b)makeReport(b.dataset.key);
+});
 
 /* erase all — two-tap confirm */
 let wipeArmed=null;
