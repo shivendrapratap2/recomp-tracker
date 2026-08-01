@@ -99,6 +99,24 @@ h1 span{font-weight:400;color:var(--dim)}
 .stepper button:active{background:var(--ink)}
 .stepper .q{font-family:var(--data);font-size:13px;min-width:58px;text-align:center}
 .mreset{font-size:11.5px;color:var(--dim);text-decoration:underline;padding:6px 0 2px;display:inline-block}
+.additem{display:block;width:100%;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--asmani);border:1px dashed rgba(47,116,174,.5);border-radius:10px;padding:8px;background:var(--card)}
+.additem:active{background:var(--ink)}
+.cform{display:none;margin-top:8px;background:var(--card);border:1px solid var(--asmani);border-radius:12px;padding:11px}
+.cform.open{display:block}
+.cform .lab{font-size:11px;color:var(--dim);margin-bottom:3px}
+.cform input{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:9px;color:var(--paper);font-size:14px;padding:8px 10px;font-family:var(--body)}
+.cform input.num{font-family:var(--data)}
+.cform .grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.cform .kcalnote{font-family:var(--data);font-size:11px;color:var(--dim);margin-top:8px}
+.cform .kcalnote b{color:var(--haldi)}
+.cform .btns{display:flex;gap:7px;margin-top:9px}
+.cform .save{flex:1;background:var(--asmani);color:#fff;font-weight:600;font-size:13px;border-radius:10px;padding:9px}
+.cform .cancel{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:10px;padding:9px 14px}
+.lib{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.libchip{font-size:11.5px;background:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--paper)}
+.libchip b{color:var(--asmani);font-weight:600}
+.item.custom .n::after{content:" ·custom";font-size:9.5px;color:var(--asmani);font-weight:600}
+.delx{width:26px;height:26px;border-radius:8px;color:var(--mirchi);font-size:15px;flex:none}
 
 /* rescue */
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -436,6 +454,7 @@ const TARGETS={kcal:2360,p:160,c:220,f:75,fib:35};
 const MEALS=[
  {name:"Breakfast",time:"8 am",items:[
    {id:"eggs",   n:"Whole eggs",        unit:"egg",   step:1,  def:6,   max:12,  per:{k:72,  p:6.3, c:0.4, f:5,   fib:0}},
+   {id:"ewhite", n:"Egg whites",        unit:"white", step:1,  def:0,   max:15,  per:{k:17,  p:3.6, c:0.2, f:0.06,fib:0}},
    {id:"oats",   n:"Oats (dry)",        unit:"g",     step:5,  def:30,  max:120, per:{k:3.89,p:0.135,c:0.66,f:0.07,fib:0.105}},
    {id:"seeds",  n:"Seed blend (4-mix)",unit:"tbsp",  step:0.5,def:2,   max:6,   per:{k:55,  p:2.2, c:2,   f:4.5, fib:2.5}},
    {id:"milk",   n:"Toned milk",        unit:"ml",    step:50, def:200, max:500, per:{k:0.58,p:0.03, c:0.047,f:0.03,fib:0}},
@@ -458,6 +477,7 @@ const MEALS=[
    {id:"paneer", n:"Paneer",            unit:"g",     step:25, def:0,   max:250, per:{k:2.65,p:0.18, c:0.03,f:0.20, fib:0}},
    {id:"tofu",   n:"Tofu",              unit:"g",     step:25, def:0,   max:400, per:{k:1.0, p:0.14, c:0.02,f:0.05, fib:0.003}},
    {id:"soy",    n:"Soybean (soaked)",  unit:"g",     step:25, def:0,   max:300, per:{k:1.72,p:0.16, c:0.11,f:0.09, fib:0.06}},
+   {id:"ewhite_d",n:"Egg whites",       unit:"white", step:1,  def:0,   max:15,  per:{k:17,  p:3.6,  c:0.2, f:0.06, fib:0}},
    {id:"chapati",n:"Chapati",           unit:"pc",    step:1,  def:3,   max:6,   per:{k:85,  p:3,   c:15,  f:1,   fib:2}},
    {id:"rice_d", n:"Cooked rice",       unit:"katori",step:0.5,def:0,   max:3,   per:{k:200, p:4,   c:44,  f:0.5, fib:0.6}},
    {id:"dal_d",  n:"Dal",               unit:"katori",step:0.5,def:0,   max:3,   per:{k:140, p:7,   c:20,  f:2,   fib:4}}
@@ -467,6 +487,7 @@ const MEALS=[
 const RESCUE=[
  {key:"p",title:"Protein short",items:[
    {id:"r_eggs",  n:"Boiled egg",        per:{k:72, p:6.3,c:0.4,f:5,  fib:0}},
+   {id:"r_ewhite",n:"Egg white",         per:{k:17, p:3.6,c:0.2,f:0.06,fib:0}},
    {id:"r_shake", n:"Epigamia shake",    per:{k:150,p:25, c:8,  f:2,  fib:0}},
    {id:"r_tofu",  n:"Tofu 100 g",        per:{k:100,p:14, c:2,  f:5,  fib:0.3}},
    {id:"r_soymilk",n:"Glass soy milk",   per:{k:90, p:7,  c:4,  f:4,  fib:0.5}}]},
@@ -499,18 +520,32 @@ const WEEK=[
  {d:"Sun",tag:"Rest",cls:"",ex:null,note:"Full rest. One free meal today — one meal, not one day."}
 ];
 const KEY="recomp_logs_v1";
+const LIBKEY="recomp_foodlib_v1";
+
+/* custom food library (reusable across days) */
+function loadLib(){try{return JSON.parse(localStorage.getItem(LIBKEY))||[];}catch(e){return[];}}
+function saveLib(l){localStorage.setItem(LIBKEY,JSON.stringify(l));}
+let foodLib=loadLib();
+
+/* items of a meal = fixed config items + that day's custom items */
+function itemsOf(entry,mi){
+  const custom=(entry.custom&&entry.custom[mi])||[];
+  return MEALS[mi].items.concat(custom.map(cf=>({
+    id:cf.id,n:cf.n,unit:cf.unit||"srv",step:1,def:1,max:20,per:cf.per,isCustom:true
+  })));
+}
 
 /* ---------- storage ---------- */
 function loadAll(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return{};}}
 function saveAll(d){localStorage.setItem(KEY,JSON.stringify(d));}
 function dateKey(d){return d.toISOString().slice(0,10);}
 function todayKey(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);}
-function blankDay(){return {meals:[false,false,false,false],qty:{},snacks:{},backup:0,ex:{},workout:false,waist:null,savedAt:null};}
+function blankDay(){return {meals:[false,false,false,false],qty:{},snacks:{},backup:0,ex:{},custom:{},workout:false,waist:null,savedAt:null};}
 
 let logs=loadAll();
 const tk=todayKey();
 if(!logs[tk])logs[tk]=blankDay();
-["qty","snacks","ex"].forEach(k=>{if(!logs[tk][k])logs[tk][k]={};});
+["qty","snacks","ex","custom"].forEach(k=>{if(!logs[tk][k])logs[tk][k]={};});
 if(logs[tk].backup==null)logs[tk].backup=0;
 saveAll(logs);
 
@@ -527,7 +562,7 @@ function updateSavedAt(){
 function qtyOf(entry,it){const q=entry.qty&&entry.qty[it.id];return q==null?it.def:q;}
 function mealTotals(entry,mi){
   let t={k:0,p:0,c:0,f:0,fib:0};
-  MEALS[mi].items.forEach(it=>{
+  itemsOf(entry,mi).forEach(it=>{
     const q=qtyOf(entry,it);
     t.k+=it.per.k*q;t.p+=it.per.p*q;t.c+=it.per.c*q;t.f+=it.per.f*q;t.fib+=it.per.fib*q;
   });
@@ -607,8 +642,8 @@ function renderToday(){
       `<span class="chip ch-p">P ${Math.round(mt.p)}</span><span class="chip ch-c">C ${Math.round(mt.c)}</span>`+
       `<span class="chip ch-f">F ${Math.round(mt.f)}</span><span class="chip ch-fib">Fib ${Math.round(mt.fib)}</span>`;
     document.querySelectorAll(`[data-meal="${mi}"] .qv`).forEach(el=>{
-      const it=MEALS[mi].items[+el.dataset.item];
-      el.innerHTML=fmtQty(qtyOf(e,it),it.unit);
+      const it=itemsOf(e,mi)[+el.dataset.item];
+      if(it)el.innerHTML=fmtQty(qtyOf(e,it),it.unit);
     });
     document.querySelector(`[data-meal="${mi}"]`).classList.toggle("on",e.meals[mi]);
   });
@@ -627,11 +662,10 @@ function renderToday(){
 
 /* build meals */
 const mealsEl=$("meals");
-MEALS.forEach((m,mi)=>{
-  const card=document.createElement("div");
-  card.className="meal";card.dataset.meal=mi;
-  const items=m.items.map((it,ii)=>`
-    <div class="item">
+function itemRowsHTML(mi){
+  const e=logs[tk];
+  return itemsOf(e,mi).map((it,ii)=>`
+    <div class="item${it.isCustom?" custom":""}">
       <div class="iname">
         <div class="n">${it.n}</div>
         <div class="per">${it.per.k<10?Math.round(it.per.k*100)/100+" kcal/"+it.unit:Math.round(it.per.k)+" kcal/"+it.unit} · P ${it.per.p}</div>
@@ -641,7 +675,22 @@ MEALS.forEach((m,mi)=>{
         <span class="q qv" data-item="${ii}"></span>
         <button data-act="inc" data-item="${ii}" aria-label="Increase ${it.n}">+</button>
       </div>
+      ${it.isCustom?`<button class="delx" data-act="del" data-cid="${it.id}" aria-label="Remove ${it.n}">✕</button>`:""}
     </div>`).join("");
+}
+function libChipsHTML(){
+  if(!foodLib.length)return "";
+  return `<div class="lib">`+foodLib.slice(0,8).map((f,i)=>
+    `<button class="libchip" data-act="lib" data-lib="${i}"><b>+</b> ${f.n}</button>`).join("")+`</div>`;
+}
+function refreshMeal(mi){
+  const card=document.querySelector(`[data-meal="${mi}"]`);
+  card.querySelector(".itemlist").innerHTML=itemRowsHTML(mi);
+  card.querySelector(".libwrap").innerHTML=libChipsHTML();
+}
+MEALS.forEach((m,mi)=>{
+  const card=document.createElement("div");
+  card.className="meal";card.dataset.meal=mi;
   card.innerHTML=`
     <div class="mhead">
       <button class="tickbtn" data-act="tick" aria-label="Log ${m.name}">✓</button>
@@ -652,15 +701,80 @@ MEALS.forEach((m,mi)=>{
       </button>
     </div>
     <div class="msum" id="ms${mi}"></div>
-    <div class="mitems">${items}<button class="mreset" data-act="reset">Reset to plan quantities</button></div>`;
+    <div class="mitems">
+      <div class="itemlist"></div>
+      <button class="additem" data-act="addopen">+ Add custom food</button>
+      <div class="libwrap"></div>
+      <div class="cform">
+        <div class="lab">Food name</div>
+        <input type="text" class="cf-n" placeholder="e.g. Mutton curry">
+        <div class="grid">
+          <div><div class="lab">Protein (g)</div><input type="number" inputmode="decimal" class="cf-p num" placeholder="0"></div>
+          <div><div class="lab">Carbs (g)</div><input type="number" inputmode="decimal" class="cf-c num" placeholder="0"></div>
+          <div><div class="lab">Fat (g)</div><input type="number" inputmode="decimal" class="cf-f num" placeholder="0"></div>
+          <div><div class="lab">Fibre (g)</div><input type="number" inputmode="decimal" class="cf-fib num" placeholder="0"></div>
+        </div>
+        <div><div class="lab" style="margin-top:7px">Calories (blank = auto-calculate)</div><input type="number" inputmode="decimal" class="cf-k num" placeholder="auto"></div>
+        <div class="kcalnote">Auto estimate: <b class="cf-est">0 kcal</b> <span style="font-size:10px">(P&times;4 + C&times;4 + F&times;9)</span></div>
+        <div class="btns">
+          <button class="save" data-act="addsave">Add to ${m.name}</button>
+          <button class="cancel" data-act="addcancel">Cancel</button>
+        </div>
+      </div>
+      <button class="mreset" data-act="reset">Reset to plan quantities</button>
+    </div>`;
+  card.addEventListener("input",ev=>{
+    if(!ev.target.classList.contains("num")&&!ev.target.classList.contains("cf-n"))return;
+    const f=card.querySelector(".cform");
+    const g=s=>parseFloat(f.querySelector(s).value)||0;
+    f.querySelector(".cf-est").textContent=Math.round(g(".cf-p")*4+g(".cf-c")*4+g(".cf-f")*9)+" kcal";
+  });
   card.addEventListener("click",ev=>{
     const b=ev.target.closest("button");if(!b)return;
-    const act=b.dataset.act;
+    const act=b.dataset.act,f=card.querySelector(".cform");
     if(act==="tick"){logs[tk].meals[mi]=!logs[tk].meals[mi];persist();}
     else if(act==="exp"){card.classList.toggle("open");}
-    else if(act==="reset"){MEALS[mi].items.forEach(it=>{delete logs[tk].qty[it.id];});persist();}
+    else if(act==="reset"){
+      MEALS[mi].items.forEach(it=>{delete logs[tk].qty[it.id];});
+      persist();refreshMeal(mi);renderToday();
+    }
+    else if(act==="addopen"){f.classList.toggle("open");if(f.classList.contains("open"))f.querySelector(".cf-n").focus();}
+    else if(act==="addcancel"){f.classList.remove("open");f.querySelectorAll("input").forEach(i=>i.value="");}
+    else if(act==="addsave"){
+      const g=s=>parseFloat(f.querySelector(s).value)||0;
+      const name=(f.querySelector(".cf-n").value||"").trim();
+      if(!name){toast("Give the food a name");return;}
+      const p=g(".cf-p"),cc=g(".cf-c"),ff=g(".cf-f"),fb=g(".cf-fib");
+      const k=parseFloat(f.querySelector(".cf-k").value)||Math.round(p*4+cc*4+ff*9);
+      if(!k){toast("Add at least one macro");return;}
+      const food={id:"cf_"+Date.now().toString(36),n:name,unit:"srv",per:{k:k,p:p,c:cc,f:ff,fib:fb}};
+      if(!logs[tk].custom[mi])logs[tk].custom[mi]=[];
+      logs[tk].custom[mi].push(food);
+      logs[tk].qty[food.id]=1;
+      /* remember in library (dedupe by name) */
+      foodLib=[{n:name,per:food.per},...foodLib.filter(x=>x.n.toLowerCase()!==name.toLowerCase())].slice(0,20);
+      saveLib(foodLib);
+      f.classList.remove("open");f.querySelectorAll("input").forEach(i=>i.value="");
+      persist();refreshMeal(mi);renderToday();
+      toast(name+" added");
+    }
+    else if(act==="lib"){
+      const src=foodLib[+b.dataset.lib];if(!src)return;
+      const food={id:"cf_"+Date.now().toString(36),n:src.n,unit:"srv",per:src.per};
+      if(!logs[tk].custom[mi])logs[tk].custom[mi]=[];
+      logs[tk].custom[mi].push(food);
+      logs[tk].qty[food.id]=1;
+      persist();refreshMeal(mi);renderToday();
+      toast(src.n+" added");
+    }
+    else if(act==="del"){
+      const cid=b.dataset.cid;
+      logs[tk].custom[mi]=(logs[tk].custom[mi]||[]).filter(x=>x.id!==cid);
+      delete logs[tk].qty[cid];
+      persist();refreshMeal(mi);renderToday();
+    }
     else if(act==="inc"||act==="dec"){
-      const it=MEALS[mi].items[+b.dataset.item];
+      const it=itemsOf(logs[tk],mi)[+b.dataset.item];
       let q=qtyOf(logs[tk],it)+(act==="inc"?it.step:-it.step);
       q=Math.max(0,Math.min(it.max,Math.round(q*100)/100));
       logs[tk].qty[it.id]=q;
@@ -668,6 +782,7 @@ MEALS.forEach((m,mi)=>{
     }
   });
   mealsEl.appendChild(card);
+  refreshMeal(mi);
 });
 
 /* build rescue */
@@ -859,7 +974,7 @@ $("importFile").addEventListener("change",e=>{
       const data=JSON.parse(r.result);
       logs={...data,...logs};
       if(!logs[tk])logs[tk]=blankDay();
-      ["qty","snacks","ex"].forEach(k=>{if(!logs[tk][k])logs[tk][k]={};});
+      ["qty","snacks","ex","custom"].forEach(k=>{if(!logs[tk][k])logs[tk][k]={};});
       saveAll(logs);renderToday();renderHistory();
       $("waist").value=logs[tk].waist??"";
       toast("Backup restored");
@@ -904,7 +1019,7 @@ function rpMealBlock(entry,mi,accent){
     <div class="mh"><b>${m.name} <small>· ${m.time}</small></b><span class="k" style="color:#5B7387">—</span></div>
     <div class="rp-skip">Not logged / skipped</div></div>`;
   const mt=mealTotals(entry,mi);
-  const rows=m.items.filter(it=>qtyOf(entry,it)>0).map(it=>{
+  const rows=itemsOf(entry,mi).filter(it=>qtyOf(entry,it)>0).map(it=>{
     const q=qtyOf(entry,it);
     return `<div class="rp-it"><span class="nm">${it.n}</span><span class="qy">${fmtQty(q,it.unit)}</span>
       <span class="mc">${Math.round(it.per.k*q)}k · P${Math.round(it.per.p*q)} C${Math.round(it.per.c*q)} F${Math.round(it.per.f*q)} Fb${Math.round(it.per.fib*q)}</span></div>`;
