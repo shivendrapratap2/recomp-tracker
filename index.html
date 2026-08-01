@@ -244,6 +244,14 @@ nav button svg{width:22px;height:22px}
 .dangerrow{margin-top:10px;text-align:center}
 .danger{font-size:12.5px;color:var(--mirchi);border:1px solid rgba(199,85,58,.4);border-radius:999px;padding:8px 16px;background:var(--card)}
 .danger.arm{background:var(--mirchi);color:#fff;border-color:var(--mirchi);font-weight:600}
+.dayswitch{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin-top:12px;box-shadow:0 1px 3px rgba(16,42,66,.07)}
+.dayswitch.past{border-color:var(--haldi);background:#FDF3E0}
+.dayswitch .nav{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);font-size:15px;display:flex;align-items:center;justify-content:center;background:var(--card);flex:none}
+.dayswitch .nav:disabled{opacity:.35}
+.dayswitch .lbl{flex:1;text-align:center;font-size:13.5px;font-weight:600}
+.dayswitch .lbl small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.dayswitch .today{font-size:11.5px;color:var(--asmani);border:1px solid rgba(47,116,174,.4);border-radius:999px;padding:5px 11px;flex:none}
+.editbtn{font-size:11px;color:var(--haldi);border:1px solid rgba(200,131,15,.4);border-radius:999px;padding:2px 10px;background:var(--card2);margin-left:4px}
 .motto{margin:26px 0 6px;text-align:center;font-family:var(--disp);font-style:italic;font-size:14px;color:var(--dim)}
 .reportbtn{background:var(--paper);color:#F2F8FD;font-weight:600;font-size:14px;border-radius:12px;padding:11px 16px;box-shadow:0 1px 3px rgba(16,42,66,.12)}
 .pdfbtn{font-size:11px;color:var(--asmani);border:1px solid rgba(47,116,174,.35);border-radius:999px;padding:2px 10px;background:var(--card2)}
@@ -320,6 +328,12 @@ nav button svg{width:22px;height:22px}
 
 <!-- TODAY -->
 <div class="page active" id="pageToday">
+  <div class="dayswitch" id="dayswitch">
+    <button class="nav" id="dayPrev" aria-label="Previous day">‹</button>
+    <div class="lbl" id="dayLbl">Today</div>
+    <button class="nav" id="dayNext" aria-label="Next day">›</button>
+    <button class="today" id="dayToday">Today</button>
+  </div>
   <div class="shead"><h2>Today's thali</h2><div class="rule"></div><div class="sub">tick a plate · expand to adjust</div></div>
   <div class="thali-grid">
     <div class="thali" role="img" aria-label="Calorie ring for today">
@@ -544,17 +558,18 @@ function blankDay(){return {meals:[false,false,false,false],qty:{},snacks:{},bac
 
 let logs=loadAll();
 const tk=todayKey();
-if(!logs[tk])logs[tk]=blankDay();
-["qty","snacks","ex","custom"].forEach(k=>{if(!logs[tk][k])logs[tk][k]={};});
-if(logs[tk].backup==null)logs[tk].backup=0;
+let ek=tk;              /* the day currently being edited */
+if(!logs[ek])logs[ek]=blankDay();
+["qty","snacks","ex","custom"].forEach(k=>{if(!logs[ek][k])logs[ek][k]={};});
+if(logs[ek].backup==null)logs[ek].backup=0;
 saveAll(logs);
 
 const $=id=>document.getElementById(id);
 const C=2*Math.PI*84;
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1100);}
-function persist(){logs[tk].savedAt=new Date().toISOString();saveAll(logs);toast("Saved");renderToday();updateSavedAt();}
+function persist(){logs[ek].savedAt=new Date().toISOString();saveAll(logs);toast("Saved");renderToday();updateSavedAt();}
 function updateSavedAt(){
-  const s=logs[tk].savedAt;
+  const s=logs[ek].savedAt;
   $("savedAt").textContent=s?"Last saved "+new Date(s).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}):"Every tap saves instantly";
 }
 
@@ -592,7 +607,7 @@ function fmtQty(q,unit){return (q%1?q.toFixed(1):q)+" "+unit;}
 
 /* ---------- today ---------- */
 function renderToday(){
-  const e=logs[tk];
+  const e=logs[ek];
   let off=0;
   MEALS.forEach((m,mi)=>{
     const mk=mealTotals(e,mi).k;
@@ -663,7 +678,7 @@ function renderToday(){
 /* build meals */
 const mealsEl=$("meals");
 function itemRowsHTML(mi){
-  const e=logs[tk];
+  const e=logs[ek];
   return itemsOf(e,mi).map((it,ii)=>`
     <div class="item${it.isCustom?" custom":""}">
       <div class="iname">
@@ -732,10 +747,10 @@ MEALS.forEach((m,mi)=>{
   card.addEventListener("click",ev=>{
     const b=ev.target.closest("button");if(!b)return;
     const act=b.dataset.act,f=card.querySelector(".cform");
-    if(act==="tick"){logs[tk].meals[mi]=!logs[tk].meals[mi];persist();}
+    if(act==="tick"){logs[ek].meals[mi]=!logs[ek].meals[mi];persist();}
     else if(act==="exp"){card.classList.toggle("open");}
     else if(act==="reset"){
-      MEALS[mi].items.forEach(it=>{delete logs[tk].qty[it.id];});
+      MEALS[mi].items.forEach(it=>{delete logs[ek].qty[it.id];});
       persist();refreshMeal(mi);renderToday();
     }
     else if(act==="addopen"){f.classList.toggle("open");if(f.classList.contains("open"))f.querySelector(".cf-n").focus();}
@@ -748,9 +763,9 @@ MEALS.forEach((m,mi)=>{
       const k=parseFloat(f.querySelector(".cf-k").value)||Math.round(p*4+cc*4+ff*9);
       if(!k){toast("Add at least one macro");return;}
       const food={id:"cf_"+Date.now().toString(36),n:name,unit:"srv",per:{k:k,p:p,c:cc,f:ff,fib:fb}};
-      if(!logs[tk].custom[mi])logs[tk].custom[mi]=[];
-      logs[tk].custom[mi].push(food);
-      logs[tk].qty[food.id]=1;
+      if(!logs[ek].custom[mi])logs[ek].custom[mi]=[];
+      logs[ek].custom[mi].push(food);
+      logs[ek].qty[food.id]=1;
       /* remember in library (dedupe by name) */
       foodLib=[{n:name,per:food.per},...foodLib.filter(x=>x.n.toLowerCase()!==name.toLowerCase())].slice(0,20);
       saveLib(foodLib);
@@ -761,23 +776,23 @@ MEALS.forEach((m,mi)=>{
     else if(act==="lib"){
       const src=foodLib[+b.dataset.lib];if(!src)return;
       const food={id:"cf_"+Date.now().toString(36),n:src.n,unit:"srv",per:src.per};
-      if(!logs[tk].custom[mi])logs[tk].custom[mi]=[];
-      logs[tk].custom[mi].push(food);
-      logs[tk].qty[food.id]=1;
+      if(!logs[ek].custom[mi])logs[ek].custom[mi]=[];
+      logs[ek].custom[mi].push(food);
+      logs[ek].qty[food.id]=1;
       persist();refreshMeal(mi);renderToday();
       toast(src.n+" added");
     }
     else if(act==="del"){
       const cid=b.dataset.cid;
-      logs[tk].custom[mi]=(logs[tk].custom[mi]||[]).filter(x=>x.id!==cid);
-      delete logs[tk].qty[cid];
+      logs[ek].custom[mi]=(logs[ek].custom[mi]||[]).filter(x=>x.id!==cid);
+      delete logs[ek].qty[cid];
       persist();refreshMeal(mi);renderToday();
     }
     else if(act==="inc"||act==="dec"){
-      const it=itemsOf(logs[tk],mi)[+b.dataset.item];
-      let q=qtyOf(logs[tk],it)+(act==="inc"?it.step:-it.step);
+      const it=itemsOf(logs[ek],mi)[+b.dataset.item];
+      let q=qtyOf(logs[ek],it)+(act==="inc"?it.step:-it.step);
       q=Math.max(0,Math.min(it.max,Math.round(q*100)/100));
-      logs[tk].qty[it.id]=q;
+      logs[ek].qty[it.id]=q;
       persist();
     }
   });
@@ -804,24 +819,25 @@ RESCUE.forEach(grp=>{
     const b=ev.target.closest("button");if(!b)return;
     const row=ev.target.closest(".snack");if(!row)return;
     const id=row.dataset.id;
-    let n=logs[tk].snacks[id]||0;
+    let n=logs[ek].snacks[id]||0;
     n+= b.dataset.act==="sinc"?1:-1;
-    if(n<=0)delete logs[tk].snacks[id];else logs[tk].snacks[id]=Math.min(n,6);
+    if(n<=0)delete logs[ek].snacks[id];else logs[ek].snacks[id]=Math.min(n,6);
     persist();
   });
   rescueEl.appendChild(card);
 });
-$("backupBtn").addEventListener("click",()=>{logs[tk].backup=logs[tk].backup?0:1;persist();});
-$("woBtn").addEventListener("click",()=>{logs[tk].workout=!logs[tk].workout;persist();});
+$("backupBtn").addEventListener("click",()=>{logs[ek].backup=logs[ek].backup?0:1;persist();});
+$("woBtn").addEventListener("click",()=>{logs[ek].workout=!logs[ek].workout;persist();});
 $("waist").addEventListener("change",()=>{
   const v=parseFloat($("waist").value);
-  logs[tk].waist=(v>=60&&v<=120)?v:null;persist();renderJourney();
+  logs[ek].waist=(v>=60&&v<=120)?v:null;persist();renderJourney();
 });
 
 /* ---------- train ---------- */
 const jsDay=new Date().getDay();
 const todayIdx=(jsDay+6)%7;
 let activeIdx=todayIdx;
+function syncActiveToEdit(){activeIdx=(new Date(ek).getDay()+6)%7;}
 function renderWeek(){
   const daysEl=$("days");daysEl.innerHTML="";
   WEEK.forEach((w,i)=>{
@@ -834,17 +850,19 @@ function renderWeek(){
   });
   const w=WEEK[activeIdx],wo=$("workout");
   if(!w.ex){wo.innerHTML=`<h3>${w.d} — ${w.tag}</h3><div class="restday">${w.note}</div>`;return;}
-  const isToday=activeIdx===todayIdx;
-  wo.innerHTML=`<h3>${w.d} — ${w.tag}${isToday?" · today":""}</h3>
-    <div class="note">Rest 2–3 min on big lifts, 60–90 s elsewhere. Add weight when you hit the top of the range with clean form.${isToday?"":" (Checklists are live only on the actual day.)"}</div>`;
+  const editIdx=(new Date(ek).getDay()+6)%7;
+  const isToday=activeIdx===editIdx;
+  const editLabel=ek===tk?"today":new Date(ek).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+  wo.innerHTML=`<h3>${w.d} — ${w.tag}${isToday?" · logging "+editLabel:""}</h3>
+    <div class="note">Rest 2–3 min on big lifts, 60–90 s elsewhere. Add weight when you hit the top of the range with clean form.${isToday?"":" (Preview — switch to this weekday on the Today tab to log it.)"}</div>`;
   w.ex.forEach((e2,xi)=>{
     const key=activeIdx+"-"+xi;
-    const done=isToday&&logs[tk].ex[key];
+    const done=isToday&&logs[ek].ex[key];
     const b=document.createElement("button");
     b.className="ex"+(done?" on":"")+(isToday?"":" ro");
     b.innerHTML=`<span class="xtick" aria-hidden="true">✓</span><span class="xname">${e2[0]}</span><span class="sets">${e2[1]}</span>`;
     if(isToday)b.addEventListener("click",()=>{
-      logs[tk].ex[key]=!logs[tk].ex[key];
+      logs[ek].ex[key]=!logs[ek].ex[key];
       saveAll(logs);renderWeek();
     });
     wo.appendChild(b);
@@ -951,6 +969,7 @@ function renderHistory(){
         ${nSnacks?`<span>+${nSnacks} snack${nSnacks>1?"s":""}</span>`:""}
         ${entry.waist?`<span>waist ${entry.waist} cm</span>`:""}
         <button class="pdfbtn" data-key="${d.key}">📄 PDF</button>
+        <button class="editbtn" data-editkey="${d.key}">✎ Edit</button>
       </div>`;
     el.appendChild(card);
   });
@@ -973,10 +992,10 @@ $("importFile").addEventListener("change",e=>{
   r.onload=()=>{try{
       const data=JSON.parse(r.result);
       logs={...data,...logs};
-      if(!logs[tk])logs[tk]=blankDay();
-      ["qty","snacks","ex","custom"].forEach(k=>{if(!logs[tk][k])logs[tk][k]={};});
+      if(!logs[ek])logs[ek]=blankDay();
+      ["qty","snacks","ex","custom"].forEach(k=>{if(!logs[ek][k])logs[ek][k]={};});
       saveAll(logs);renderToday();renderHistory();
-      $("waist").value=logs[tk].waist??"";
+      $("waist").value=logs[ek].waist??"";
       toast("Backup restored");
     }catch(err){toast("Invalid backup file");}};
   r.readAsText(f);
@@ -1004,9 +1023,50 @@ const tw=WEEK[todayIdx];
 $("mission").innerHTML=tw.ex
  ?`Today: <b>${tw.d} — ${tw.tag}</b> · 160 g protein · lights out 11:30 pm`
  :`Today: <b>${tw.tag} day</b> — ${tw.note}`;
-$("waist").value=logs[tk].waist??"";
+$("waist").value=logs[ek].waist??"";
 updateSavedAt();
 renderToday();renderWeek();renderHistory();
+
+/* ---------- day switching (edit past days) ---------- */
+const MAX_BACK=13;  // how far back you can edit
+function ensureDay(k){
+  if(!logs[k])logs[k]=blankDay();
+  ["qty","snacks","ex","custom"].forEach(x=>{if(!logs[k][x])logs[k][x]={};});
+  if(logs[k].backup==null)logs[k].backup=0;
+  return logs[k];
+}
+function daysBetween(a,b){return Math.round((new Date(b)-new Date(a))/864e5);}
+function switchDay(k){
+  const back=daysBetween(k,tk);
+  if(back<0||back>MAX_BACK)return;
+  ek=k; ensureDay(ek);
+  const d=new Date(ek);
+  const isToday=ek===tk;
+  const yest=daysBetween(ek,tk)===1;
+  $("dayLbl").innerHTML=(isToday?"Today":yest?"Yesterday":d.toLocaleDateString("en-IN",{weekday:"long"}))+
+    `<small>${d.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}</small>`;
+  $("dayswitch").classList.toggle("past",!isToday);
+  $("dayNext").disabled=isToday;
+  $("dayPrev").disabled=daysBetween(ek,tk)>=MAX_BACK;
+  $("dayToday").style.display=isToday?"none":"";
+  MEALS.forEach((m,mi)=>{
+    const card=document.querySelector(`[data-meal="${mi}"]`);
+    card.classList.remove("open");
+    card.querySelector(".cform").classList.remove("open");
+    refreshMeal(mi);
+  });
+  $("waist").value=logs[ek].waist??"";
+  syncActiveToEdit();
+  renderToday();updateSavedAt();renderWeek();
+}
+function shiftDay(n){
+  const d=new Date(ek);d.setDate(d.getDate()+n);
+  switchDay(dateKey(d));
+}
+$("dayPrev").addEventListener("click",()=>shiftDay(-1));
+$("dayNext").addEventListener("click",()=>shiftDay(1));
+$("dayToday").addEventListener("click",()=>switchDay(tk));
+switchDay(tk);   /* initialise the switcher label and state */
 
 /* explicit save */
 $("saveBtn").addEventListener("click",()=>{persist();toast("Day saved ✓");});
@@ -1122,10 +1182,12 @@ function makeReport(key){
   window.addEventListener("afterprint",done);
   setTimeout(()=>window.print(),60);
 }
-$("reportBtn").addEventListener("click",()=>makeReport(tk));
+$("reportBtn").addEventListener("click",()=>makeReport(ek));
 $("history").addEventListener("click",e=>{
   const b=e.target.closest(".pdfbtn");
-  if(b)makeReport(b.dataset.key);
+  if(b){makeReport(b.dataset.key);return;}
+  const eb=e.target.closest(".editbtn");
+  if(eb){switchDay(eb.dataset.editkey);show("t");window.scrollTo(0,0);toast("Editing "+(eb.dataset.editkey===tk?"today":eb.dataset.editkey));}
 });
 
 /* erase all — two-tap confirm */
@@ -1138,7 +1200,7 @@ $("wipeBtn").addEventListener("click",()=>{
   }else{
     clearTimeout(wipeArmed);wipeArmed=null;
     localStorage.removeItem(KEY);
-    logs={};logs[tk]=blankDay();saveAll(logs);
+    logs={};logs[ek]=blankDay();saveAll(logs);
     b.classList.remove("arm");b.textContent="Erase all data";
     renderToday();renderWeek();renderHistory();updateSavedAt();
     $("waist").value="";
@@ -1147,7 +1209,7 @@ $("wipeBtn").addEventListener("click",()=>{
 });
 
 /* midnight rollover — if the app is open past 12:00 am, start the new day */
-setInterval(()=>{if(todayKey()!==tk)location.reload();},60000);
+setInterval(()=>{if(todayKey()!==tk&&ek===tk)location.reload();},60000);
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script>

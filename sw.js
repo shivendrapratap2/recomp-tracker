@@ -1,4 +1,4 @@
-const CACHE = "recomp-v8";
+const CACHE = "recomp-v9";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable.png"];
 
 self.addEventListener("install", e => {
